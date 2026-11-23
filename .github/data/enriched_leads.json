@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T07:15:51.889773+00:00",
+  "generated": "2026-11-23T07:08:50.526079+00:00",
   "summary": {
     "total": 54,
     "enriched": 10,
@@ -22,7 +22,7 @@
         "emails_found": [
           {
             "value": "sthomas@veritexbank.com",
-            "confidence": 95
+            "confidence": 96
           },
           {
             "value": "pjubenville@veritexbank.com",
@@ -55,7 +55,7 @@
         "emails_found": [
           {
             "value": "helliott@ffin.com",
-            "confidence": 77
+            "confidence": 75
           }
         ]
       },
@@ -141,8 +141,8 @@
         ]
       },
       "hunter_email": {
-        "email": "russ.m@texascapitalbank.com",
-        "score": 21,
+        "email": null,
+        "score": null,
         "verification_status": null
       },
       "pdl_enrichment": {
@@ -169,16 +169,16 @@
         "organization": "First United Bank",
         "emails_found": [
           {
-            "value": "bnaveen@firstunitedbank.com",
-            "confidence": 80
-          },
-          {
             "value": "sboothe@firstunitedbank.com",
             "confidence": 80
           },
           {
             "value": "scamp@firstunitedbank.com",
             "confidence": 80
+          },
+          {
+            "value": "troy.kelso@firstunitedbank.com",
+            "confidence": 75
           }
         ]
       },
@@ -207,10 +207,10 @@
           },
           {
             "value": "kkuffert@comerica.com",
-            "confidence": 99
+            "confidence": 96
           },
           {
-            "value": "jlafferty@comerica.com",
+            "value": "rkamety@comerica.com",
             "confidence": 95
           }
         ]
@@ -386,7 +386,7 @@
         "emails_found": [
           {
             "value": "amann@moodybank.com",
-            "confidence": 75
+            "confidence": 80
           }
         ]
       },
@@ -439,7 +439,7 @@
           },
           {
             "value": "bfreeman@alliancebank.com",
-            "confidence": 69
+            "confidence": 68
           }
         ]
       },
@@ -543,14 +543,14 @@
         "emails_found": [
           {
             "value": "betty.stroud@cookchildrens.org",
-            "confidence": 82
+            "confidence": 83
           },
           {
             "value": "marie.howell@cookchildrens.org",
             "confidence": 85
           },
           {
-            "value": "tina.wilkerson@cookchildrens.org",
+            "value": "erin.mcdonald@cookchildrens.org",
             "confidence": 84
           }
         ]
@@ -642,12 +642,12 @@
             "confidence": 85
           },
           {
-            "value": "kristin.scott@childrens.com",
-            "confidence": 84
+            "value": "kendall.rowden@childrens.com",
+            "confidence": 83
           },
           {
-            "value": "kendall.rowden@childrens.com",
-            "confidence": 84
+            "value": "victoria.nelson@childrens.com",
+            "confidence": 83
           }
         ]
       },
@@ -691,12 +691,12 @@
         "organization": "Baylor Scott & White Health",
         "emails_found": [
           {
-            "value": "lindy.garcia@bswhealth.com",
-            "confidence": 77
+            "value": "elaine.gustin@bswhealth.com",
+            "confidence": 79
           },
           {
-            "value": "elaine.gustin@bswhealth.com",
-            "confidence": 77
+            "value": "lindy.garcia@bswhealth.com",
+            "confidence": 78
           },
           {
             "value": "seena.sunil@bswhealth.com",
@@ -771,7 +771,16 @@
       "hunter_domain": {
         "email_pattern": "{first}",
         "organization": "Procare Solutions",
-        "emails_found": []
+        "emails_found": [
+          {
+            "value": "chris@procaresolutions.com",
+            "confidence": 79
+          },
+          {
+            "value": "dustin.jones@procaresolutions.com",
+            "confidence": 78
+          }
+        ]
       },
       "hunter_email": {},
       "pdl_enrichment": {},
@@ -1042,7 +1051,7 @@
           },
           {
             "value": "chelsea.hall@bannerbank.com",
-            "confidence": 96
+            "confidence": 97
           },
           {
             "value": "reece.evans@bannerbank.com",
@@ -1372,14 +1381,14 @@
         "emails_found": [
           {
             "value": "cdaugherty@woodforest.com",
-            "confidence": 96
+            "confidence": 99
+          },
+          {
+            "value": "tweiss@woodforest.com",
+            "confidence": 97
           },
           {
             "value": "timothy.bryan@woodforest.com",
-            "confidence": 95
-          },
-          {
-            "value": "david.woodstrom@woodforest.com",
             "confidence": 95
           }
         ]
@@ -1403,7 +1412,7 @@
       "outreach_note": "HQ Mexia at 1404 E Milam. Founded 1954. ~10,000 members, $102.7M assets, 3 branches (Mexia, Corsicana, Ennis). State-chartered CU regulated by TX Credit Union Dept and subject to NCUA exam cycles \u2014 FFIEC exam prep is a strong angle. Small institution; decision-maker is CEO/President.",
       "hunter_domain": {
         "email_pattern": "{f}{last}",
-        "organization": "Centex Citizens CU",
+        "organization": "Centex Citizens Credit Union",
         "emails_found": []
       },
       "hunter_email": {},
