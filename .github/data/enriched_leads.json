@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-23T07:08:50.526079+00:00",
+  "generated": "2026-11-30T07:11:17.995484+00:00",
   "summary": {
     "total": 54,
     "enriched": 10,
@@ -22,11 +22,11 @@
         "emails_found": [
           {
             "value": "sthomas@veritexbank.com",
-            "confidence": 96
+            "confidence": 95
           },
           {
             "value": "pjubenville@veritexbank.com",
-            "confidence": 95
+            "confidence": 90
           }
         ]
       },
@@ -206,11 +206,11 @@
             "confidence": 95
           },
           {
-            "value": "kkuffert@comerica.com",
-            "confidence": 96
+            "value": "derek_calus@comerica.com",
+            "confidence": 95
           },
           {
-            "value": "rkamety@comerica.com",
+            "value": "rramakrishnan@comerica.com",
             "confidence": 95
           }
         ]
@@ -543,14 +543,14 @@
         "emails_found": [
           {
             "value": "betty.stroud@cookchildrens.org",
-            "confidence": 83
+            "confidence": 84
           },
           {
             "value": "marie.howell@cookchildrens.org",
             "confidence": 85
           },
           {
-            "value": "erin.mcdonald@cookchildrens.org",
+            "value": "suzanne.bonifert@cookchildrens.org",
             "confidence": 84
           }
         ]
@@ -588,8 +588,8 @@
             "confidence": 95
           },
           {
-            "value": "atran@accentcare.com",
-            "confidence": 99
+            "value": "lhernandez@accentcare.com",
+            "confidence": 97
           }
         ]
       },
@@ -642,12 +642,12 @@
             "confidence": 85
           },
           {
-            "value": "kendall.rowden@childrens.com",
-            "confidence": 83
+            "value": "kristin.scott@childrens.com",
+            "confidence": 84
           },
           {
-            "value": "victoria.nelson@childrens.com",
-            "confidence": 83
+            "value": "kendall.rowden@childrens.com",
+            "confidence": 84
           }
         ]
       },
@@ -692,11 +692,11 @@
         "emails_found": [
           {
             "value": "elaine.gustin@bswhealth.com",
-            "confidence": 79
+            "confidence": 77
           },
           {
             "value": "lindy.garcia@bswhealth.com",
-            "confidence": 78
+            "confidence": 76
           },
           {
             "value": "seena.sunil@bswhealth.com",
@@ -769,7 +769,7 @@
       "contact_last": "FILL_IN",
       "location": "Plano, TX",
       "hunter_domain": {
-        "email_pattern": "{first}",
+        "email_pattern": "{first}{l}",
         "organization": "Procare Solutions",
         "emails_found": [
           {
@@ -777,8 +777,12 @@
             "confidence": 79
           },
           {
+            "value": "jasonc@procaresolutions.com",
+            "confidence": 76
+          },
+          {
             "value": "dustin.jones@procaresolutions.com",
-            "confidence": 78
+            "confidence": 76
           }
         ]
       },
@@ -1051,7 +1055,7 @@
           },
           {
             "value": "chelsea.hall@bannerbank.com",
-            "confidence": 97
+            "confidence": 99
           },
           {
             "value": "reece.evans@bannerbank.com",
@@ -1080,7 +1084,7 @@
         "emails_found": [
           {
             "value": "jsousa@southstatebank.com",
-            "confidence": 80
+            "confidence": 75
           },
           {
             "value": "eryn.vance@southstatebank.com",
