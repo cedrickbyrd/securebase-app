@@ -21,6 +21,7 @@ import DemoBanner from './components/DemoBanner';
 import EvidencePackages from './components/EvidencePackages';
 import CloudConnection from './components/CloudConnection';
 import ComplianceTrend from './components/ComplianceTrend';
+import LandingZoneEstimator from './components/LandingZoneEstimator';
 import Signup from './components/Signup';
 import LandingPage from './pages/LandingPage';
 import DemoDashboard from './pages/DemoDashboard';
@@ -43,18 +44,25 @@ const DEMO_EMAIL       = 'demo@securebase.tximhotep.com';
 const DEMO_CUSTOMER_ID = 'a0000000-0000-0000-0000-000000000001';
 const DEMO_ORG_NAME    = 'Acme Corporation';
 
-// Full-page wrapper for ComplianceTrend
 function ComplianceTrendPage() {
   return (
-    <div style={{ maxWidth: 900, margin: '2rem auto', padding: '0 1.5rem' }}>
+    <div className="max-w-4xl mx-auto my-8 px-6">
       <ComplianceTrend defaultFramework="HIPAA" days={90} compact={false} />
+    </div>
+  );
+}
+
+function EstimatorPage() {
+  return (
+    <div className="max-w-7xl mx-auto my-8 px-4">
+      <LandingZoneEstimator domain="demo.securebase.tximhotep.com" />
     </div>
   );
 }
 
 const ONBOARDING_EXEMPT_PATHS = [
   '/cloud-connection', '/login', '/accept-invite', '/forgot-password',
-  '/reset-password', '/onboarding', '/admin',
+  '/reset-password', '/onboarding', '/admin', '/estimator',
 ];
 
 function AppInner({ isAuthenticated, setIsAuthenticated, needsOnboarding, setNeedsOnboarding }) {
@@ -110,6 +118,7 @@ function AppInner({ isAuthenticated, setIsAuthenticated, needsOnboarding, setNee
         {/* ─ Protected ─ */}
         <Route path="/dashboard"           element={isDemoMode() ? <Navigate to="/demo-dashboard" replace /> : isAuthenticated ? (needsOnboarding ? <Navigate to="/cloud-connection" replace /> : <Dashboard />) : <Navigate to="/login" />} />
         <Route path="/demo-dashboard"      element={isAuthenticated ? <DemoDashboard />                                                                  : <Navigate to="/login" />} />
+        <Route path="/estimator"           element={isAuthenticated ? <EstimatorPage />                                                                  : <Navigate to="/login" />} />
         <Route path="/compliance"          element={<Compliance isPublic={!isAuthenticated} />} />
         <Route path="/compliance/trend"    element={isAuthenticated ? <ComplianceTrendPage />                                                            : <Navigate to="/login" />} />
         <Route path="/fintech-portal"      element={isAuthenticated ? <TexasExaminerPortal />                                                             : <Navigate to="/login" />} />

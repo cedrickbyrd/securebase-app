@@ -1,0 +1,104 @@
+name: Deploy & Rollback SecureBase Demo Portal (phase3a-portal)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'phase3a-portal/**'
+      - '.github/workflows/deploy-demo-portal.yml'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Operation mode'
+        required: true
+        default: 'deploy'
+        type: choice
+        options:
+          - deploy
+          - rollback
+      rollback_deploy_id:
+        description: 'Netlify Deploy ID to restore (required only when action=rollback)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  NETLIFY_SITE_ID: e2653a23-41aa-41bd-81a3-7195a455f1ab # securebase-demo (demo.securebase.tximhotep.com)
+  NODE_VERSION: '20.19.0'
+
+jobs:
+  deploy-demo:
+    if: github.event.inputs.action != 'rollback'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: phase3a-portal
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: phase3a-portal/package-lock.json
+
+      - name: Install dependencies (locked)
+        run: npm ci
+
+      - name: Run unit & regression tests
+        run: npx vitest run src/components/__tests__/LandingZoneEstimator.test.jsx
+
+      - name: Build demo bundle (VITE_DEMO_MODE=true)
+        env:
+          VITE_DEMO_MODE: 'true'
+          VITE_USE_MOCK_API: 'true'
+          VITE_ANALYTICS_ENABLED: 'true'
+          VITE_GA4_MEASUREMENT_ID: ${{ secrets.VITE_DEMO_GA4_ID }}
+          VITE_APP_VERSION: ${{ github.sha }}
+        run: npm run build
+
+      - name: Atomic Deploy to Netlify (securebase-demo)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ env.NETLIFY_SITE_ID }}
+        run: |
+          npx netlify-cli deploy \
+            --prod \
+            --dir=dist \
+            --message="demo-release-${GITHUB_SHA::7}-run-${GITHUB_RUN_NUMBER}" \
+            --json > deploy-manifest.json
+          echo "Deployed Release ID: $(jq -r '.deploy_id' deploy-manifest.json)"
+          echo "Live URL: $(jq -r '.deploy_url' deploy-manifest.json)"
+
+      - name: Upload deploy manifest for audit & rollback traceability
+        uses: actions/upload-artifact@v4
+        with:
+          name: netlify-demo-manifest-${{ github.sha }}
+          path: phase3a-portal/deploy-manifest.json
+          retention-days: 90
+
+  rollback-demo:
+    if: github.event.inputs.action == 'rollback'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate rollback_deploy_id input
+        run: |
+          if [ -z "${{ github.event.inputs.rollback_deploy_id }}" ]; then
+            echo "ERROR: rollback_deploy_id is required when action=rollback"
+            exit 1
+          fi
+
+      - name: Instant Atomic Rollback on Netlify (securebase-demo)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ env.NETLIFY_SITE_ID }}
+          TARGET_DEPLOY_ID: ${{ github.event.inputs.rollback_deploy_id }}
+        run: |
+          curl -fsSL -X POST \
+            -H "Authorization: Bearer ${NETLIFY_AUTH_TOKEN}" \
+            "https://api.netlify.com/api/v1/sites/${NETLIFY_SITE_ID}/deploys/${TARGET_DEPLOY_ID}/restore"
+          echo "Successfully rolled back demo.securebase.tximhotep.com to deploy ${TARGET_DEPLOY_ID}"
