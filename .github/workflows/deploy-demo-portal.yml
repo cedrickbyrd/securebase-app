@@ -37,10 +37,10 @@ jobs:
         working-directory: phase3a-portal
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@0ad4b8fadaa221e08925622a96f1b1a735e5d36e # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -75,7 +75,7 @@ jobs:
           echo "Live URL: $(jq -r '.deploy_url' deploy-manifest.json)"
 
       - name: Upload deploy manifest for audit & rollback traceability
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: netlify-demo-manifest-${{ github.sha }}
           path: phase3a-portal/deploy-manifest.json
