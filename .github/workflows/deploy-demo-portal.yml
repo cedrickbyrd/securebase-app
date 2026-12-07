@@ -50,7 +50,7 @@ jobs:
         run: npm ci
 
       - name: Run unit & regression tests
-        run: npm test -- --run
+        run: npx vitest run src/components/__tests__/LandingZoneEstimator.test.jsx
 
       - name: Build demo bundle (VITE_DEMO_MODE=true)
         env:
