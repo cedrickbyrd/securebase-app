@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T07:11:17.995484+00:00",
+  "generated": "2026-12-07T07:10:23.834946+00:00",
   "summary": {
     "total": 54,
     "enriched": 10,
@@ -22,7 +22,7 @@
         "emails_found": [
           {
             "value": "sthomas@veritexbank.com",
-            "confidence": 95
+            "confidence": 97
           },
           {
             "value": "pjubenville@veritexbank.com",
@@ -136,7 +136,7 @@
         "emails_found": [
           {
             "value": "bill.murrell@texascapitalbank.com",
-            "confidence": 65
+            "confidence": 95
           }
         ]
       },
@@ -173,11 +173,11 @@
             "confidence": 80
           },
           {
-            "value": "scamp@firstunitedbank.com",
-            "confidence": 80
+            "value": "troy.kelso@firstunitedbank.com",
+            "confidence": 75
           },
           {
-            "value": "troy.kelso@firstunitedbank.com",
+            "value": "bnaveen@firstunitedbank.com",
             "confidence": 75
           }
         ]
@@ -336,7 +336,7 @@
         "emails_found": [
           {
             "value": "sshaik@gnty.com",
-            "confidence": 76
+            "confidence": 78
           }
         ]
       },
@@ -543,14 +543,14 @@
         "emails_found": [
           {
             "value": "betty.stroud@cookchildrens.org",
-            "confidence": 84
+            "confidence": 81
           },
           {
             "value": "marie.howell@cookchildrens.org",
             "confidence": 85
           },
           {
-            "value": "suzanne.bonifert@cookchildrens.org",
+            "value": "tally.leonard@cookchildrens.org",
             "confidence": 84
           }
         ]
@@ -588,8 +588,8 @@
             "confidence": 95
           },
           {
-            "value": "lhernandez@accentcare.com",
-            "confidence": 97
+            "value": "andreckarobinson@accentcare.com",
+            "confidence": 99
           }
         ]
       },
@@ -646,8 +646,8 @@
             "confidence": 84
           },
           {
-            "value": "kendall.rowden@childrens.com",
-            "confidence": 84
+            "value": "victoria.nelson@childrens.com",
+            "confidence": 83
           }
         ]
       },
@@ -691,12 +691,12 @@
         "organization": "Baylor Scott & White Health",
         "emails_found": [
           {
-            "value": "elaine.gustin@bswhealth.com",
-            "confidence": 77
+            "value": "lindy.garcia@bswhealth.com",
+            "confidence": 79
           },
           {
-            "value": "lindy.garcia@bswhealth.com",
-            "confidence": 76
+            "value": "elaine.gustin@bswhealth.com",
+            "confidence": 78
           },
           {
             "value": "seena.sunil@bswhealth.com",
@@ -777,12 +777,12 @@
             "confidence": 79
           },
           {
-            "value": "jasonc@procaresolutions.com",
-            "confidence": 76
+            "value": "dustin.jones@procaresolutions.com",
+            "confidence": 78
           },
           {
-            "value": "dustin.jones@procaresolutions.com",
-            "confidence": 76
+            "value": "michael@procaresolutions.com",
+            "confidence": 78
           }
         ]
       },
@@ -855,12 +855,12 @@
         "organization": "Hypergiant",
         "emails_found": [
           {
-            "value": "colin.leahy@hypergiant.com",
-            "confidence": 98
+            "value": "brandon.pierce@hypergiant.com",
+            "confidence": 99
           },
           {
-            "value": "brandon.pierce@hypergiant.com",
-            "confidence": 98
+            "value": "colin.leahy@hypergiant.com",
+            "confidence": 96
           },
           {
             "value": "david.tinkov@hypergiant.com",
@@ -1055,7 +1055,7 @@
           },
           {
             "value": "chelsea.hall@bannerbank.com",
-            "confidence": 99
+            "confidence": 97
           },
           {
             "value": "reece.evans@bannerbank.com",
@@ -1087,11 +1087,11 @@
             "confidence": 75
           },
           {
-            "value": "eryn.vance@southstatebank.com",
+            "value": "dschork@southstatebank.com",
             "confidence": 80
           },
           {
-            "value": "dschork@southstatebank.com",
+            "value": "shelby.clyburn@southstatebank.com",
             "confidence": 80
           }
         ]
@@ -1202,16 +1202,16 @@
         "organization": "QCR Holdings Inc",
         "emails_found": [
           {
-            "value": "lmathias@qcrh.com",
+            "value": "hcutkomp@qcrh.com",
             "confidence": 79
           },
           {
-            "value": "sbreen@qcrh.com",
+            "value": "lmathias@qcrh.com",
             "confidence": 78
           },
           {
-            "value": "hcutkomp@qcrh.com",
-            "confidence": 76
+            "value": "sbreen@qcrh.com",
+            "confidence": 77
           }
         ]
       },
@@ -1349,7 +1349,7 @@
         "emails_found": [
           {
             "value": "sshaik@gnty.com",
-            "confidence": 76
+            "confidence": 78
           }
         ]
       },
@@ -1384,12 +1384,12 @@
         "organization": "Woodforest National Bank",
         "emails_found": [
           {
-            "value": "cdaugherty@woodforest.com",
+            "value": "tweiss@woodforest.com",
             "confidence": 99
           },
           {
-            "value": "tweiss@woodforest.com",
-            "confidence": 97
+            "value": "cdaugherty@woodforest.com",
+            "confidence": 98
           },
           {
             "value": "timothy.bryan@woodforest.com",
