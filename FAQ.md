@@ -1,156 +1,130 @@
 # ❓ SecureBase FAQ
 
-**Executive risk intelligence and governance operations — frequently asked questions**
+**Executive risk intelligence and governance operations across AWS & GCP — frequently asked questions**
 
-Can't find what you're looking for? [Contact us](mailto:sales@securebase.tximhotep.com) and we'll get back to you within 2 hours.
+Can't find what you're looking for? [Submit a question to our team](https://securebase.tximhotep.com/contact?intent=sales&utm_source=faq_hero) and we'll respond within 2 business hours.
 
-[📞 Request Executive Briefing](https://securebase.tximhotep.com/contact) | [💼 View Platform Options](./PRICING.md) | [📘 Product Overview](./README.md)
+[🎯 Apply for 6-Month Executive Access](https://portal.securebase.tximhotep.com/pilot?utm_source=faq_hero) | [💼 View Platform Options](./pricing.md) | [🛡️ Security & Trust Center](./TRUST.md) | [📘 Product Overview](./README.md)
 
 ---
 
 ## General Questions
 
 ### 1. **Q: What is SecureBase?**
-**A:** SecureBase is an executive-grade governance intelligence platform that turns fragmented infrastructure, security, and compliance telemetry into clear, defensible risk insight for boards, executive leadership, risk committees, and audit stakeholders.
+**A:** SecureBase is an executive-grade multi-cloud governance intelligence platform that turns fragmented AWS and GCP infrastructure, security, and compliance telemetry into clear, audit-defensible risk insight for boards, executive leadership, risk committees, and external auditors.
 
 ### 2. **Q: Who is SecureBase for?**
-**A:** SecureBase is designed for regulated and oversight-heavy organizations, including fintech firms, healthcare companies, government contractors, SaaS platforms with audit obligations, and institutions that need stronger executive visibility into operational risk and compliance posture.
+**A:** SecureBase is designed for regulated and oversight-heavy organizations—including fintech firms, digital health and PHI-sensitive operators, federal contractors, SaaS platforms preparing for SOC 2 or ISO 27001, and multi-account cloud teams that need board-ready visibility into operational risk and compliance posture.
 
 ### 3. **Q: What problem does SecureBase solve?**
-**A:** Most organizations struggle with fragmented evidence, low-context alerts, and reporting that is too technical for executive stakeholders. SecureBase consolidates those signals into governance-ready intelligence that supports remediation prioritization, board review, audit defensibility, and regulatory dialogue.
+**A:** Most organizations spend 6–12 weeks of engineering effort stitching together fragmented evidence, low-context security alerts, and manual spreadsheets that are too technical for executive stakeholders. SecureBase deploys in under 14 days to consolidate cloud signals into leadership-ready intelligence, automated control mappings, and immutable audit trails.
 
-### 4. **Q: How is SecureBase different from a DIY AWS setup?**
-**A:** A DIY setup can create infrastructure, but it rarely produces leadership-ready governance visibility on its own. SecureBase combines infrastructure foundations, evidence integrity, compliance posture monitoring, and executive reporting into a single operating model.
+### 4. **Q: How is SecureBase different from a DIY AWS or GCP setup?**
+**A:** A DIY cloud setup can enforce baseline configurations, but it rarely produces board-ready governance narratives, cross-framework control mappings, or cryptographically verifiable evidence vaults on its own. SecureBase layers automated posture scoring, evidentiary integrity, and executive reporting directly onto your existing cloud foundations.
 
-### 5. **Q: How is SecureBase different from Terraform Cloud or infrastructure tooling?**
-**A:** Terraform and similar tools help teams provision and manage infrastructure. SecureBase sits above raw provisioning by translating technical state into governance intelligence, executive visibility, and audit-supporting evidence workflows.
+### 5. **Q: How is SecureBase different from Terraform Cloud or infrastructure-as-code tooling?**
+**A:** Terraform and OpenTofu provision and manage cloud resources. SecureBase sits above provisioning by continuously inspecting live control-plane state, detecting configuration drift, tracking compensating controls, and packaging defensible evidence for auditors and boards.
 
-### 6. **Q: How is SecureBase different from monitoring platforms?**
-**A:** Traditional monitoring tools surface technical signals. SecureBase organizes those signals into executive risk domains such as privacy exposure, privileged access risk, regulatory posture, vendor risk, and operational resilience.
+### 6. **Q: How is SecureBase different from traditional CSPM or monitoring platforms?**
+**A:** Traditional monitoring and CSPM tools flood engineering teams with thousands of raw technical alerts. SecureBase organizes underlying telemetry into five executive risk domains—quantifying exposure trajectory, remediation velocity (MTTR), and audit readiness for leadership.
 
 ### 7. **Q: What governance domains does SecureBase focus on?**
-**A:** SecureBase is oriented around five strategic exposure domains: Data Sovereignty & Privacy Risk, Access Governance & Privileged Identity Exposure, Regulatory Compliance Posture, Vendor & Third-Party Risk, and Operational Resilience & Control Integrity.
+**A:** SecureBase is structured around five strategic exposure domains:
+1. **Data Sovereignty & Privacy Risk** (encryption, residency, PHI/PII boundaries)
+2. **Access Governance & Privileged Identity Exposure** (SSO, MFA, least privilege)
+3. **Regulatory Compliance Posture** (SOC 2, HIPAA, FedRAMP/NIST 800-53, PCI-DSS)
+4. **Vendor & Sub-Processor Risk** (BAA tracking, third-party integration posture)
+5. **Operational Resilience & Control Integrity** (immutable backups, drift recovery, WORM vaults)
 
-### 8. **Q: Is there an executive briefing or pilot?**
-**A:** Yes. We offer an executive access program with governance-focused briefings, white-glove onboarding, and limited pilot pricing for qualified organizations.
+### 8. **Q: Is there an executive briefing or pilot program?**
+**A:** Yes. Qualified organizations can join our **Executive Access Program**, which provides **50% off for your first 6 months**, a 14-day First Report Guarantee, and direct onboarding with our governance team. [Apply for Executive Access](https://portal.securebase.tximhotep.com/pilot?utm_source=faq_q8) or [schedule a 20-minute executive briefing](https://securebase.tximhotep.com/contact?intent=briefing&utm_source=faq_q8).
 
 ---
 
-## Technical & Platform Questions
+## Technical & Multi-Cloud Platform Questions
 
-### 9. **Q: Does SecureBase still include AWS infrastructure foundations?**
-**A:** Yes. SecureBase still builds on strong AWS governance and landing-zone foundations, including multi-account structure, centralized identity, logging, and baseline control enforcement. The difference is that these foundations are now presented through a governance and executive-risk lens.
+### 9. **Q: Which cloud providers does SecureBase support?**
+**A:** SecureBase supports both **Amazon Web Services (AWS)** and **Google Cloud Platform (GCP)** natively—including multi-cloud organizations running workloads across both providers simultaneously under a single executive portal and unified evidence vault.
 
-### 10. **Q: What data does SecureBase use?**
-**A:** SecureBase aggregates infrastructure telemetry, identity and access signals, compliance evidence, audit artifacts, and operational control data to produce a more coherent view of institutional risk posture.
+### 10. **Q: How are "AWS / GCP cloud environments" counted toward tier limits?**
+**A:** One cloud environment equals one actively monitored **AWS Account** or one **GCP Project**. Dedicated organization management/billing roots and centralized log-archive accounts/projects used solely to route telemetry do not count against your tier quota (`10` on Standard, `50` on Fintech, `100` on Healthcare, `Unlimited` on Government).
 
-### 11. **Q: How does SecureBase preserve evidentiary integrity?**
-**A:** SecureBase uses an integrity loop architecture: evidence is collected, hashed, vaulted, digitally signed, and verified before it is rendered in the production governance portal. This supports defensible audit and attestation workflows.
+### 11. **Q: What access does SecureBase require in our AWS and GCP environments?**
+**A:** Strictly **read-only metadata access**. SecureBase never accesses customer application payloads, S3/GCS object contents, database records, or Secrets Manager values.
+* **AWS:** Uses keyless `sts:AssumeRole` protected by a tenant-unique `sts:ExternalId` and enforced TLS.
+* **GCP:** Uses **Workload Identity Federation** bound to a least-privilege custom audit role—zero static service account JSON keys are ever created.
 
-### 12. **Q: What does the executive portal show?**
-**A:** The executive portal emphasizes board-ready views such as enterprise risk heatmaps, framework posture indicators, remediation trajectory, exposure concentration, and strategic risk summaries rather than raw low-level telemetry.
+Inspect our exact IAM policies in the [Security & Trust Center](./TRUST.md).
 
-### 13. **Q: Can technical teams still use SecureBase?**
-**A:** Absolutely. SecureBase remains useful to technical and security teams, but its core value is helping those teams translate technical reality into institutional decision support for leadership.
+### 12. **Q: How does SecureBase preserve evidentiary integrity?**
+**A:** Every captured snapshot (CloudTrail, AWS Config, Security Hub, GuardDuty, GCP Cloud Audit Logs, Cloud Asset Inventory, and Security Command Center) is hashed with **SHA-256**, encrypted using dedicated KMS Customer Managed Keys (CMKs), and stored in **Write-Once-Read-Many (WORM)** vaults (`S3 Object Lock` / `GCS Bucket Lock`) for 1 to 10 years depending on your tier.
 
-### 14. **Q: Can I export my infrastructure configuration or evidence artifacts?**
-**A:** Yes. SecureBase supports export of Terraform-based configuration and preserves auditable evidence artifacts that can support transition planning, audit preparation, and internal governance review.
+### 13. **Q: What does the executive portal show?**
+**A:** The executive portal provides board-ready scorecards, multi-account risk heatmaps, 90-day exposure and MTTR trajectories, active exception logs with compensating controls, and one-click diligence exports (`PDF`, `CSV`, and raw `JSON` evidence manifests). [Download our 8-Page Sample Executive Governance Report](https://securebase.tximhotep.com/sample-report?utm_source=faq_q13) to inspect an exact output sample.
+
+### 14. **Q: Can technical and security engineering teams still use SecureBase?**
+**A:** Yes. Security engineers use SecureBase to pinpoint exact misconfigured resource ARNs/URIs, track IAM privilege drift, manage time-bound security exceptions, and automate evidence collection—freeing engineering hours while giving leadership an executive translation layer.
+
+### 15. **Q: Can I export my configuration and evidence artifacts?**
+**A:** Yes. At any time—and during offboarding—you can export structured compliance matrices (`CSV`), board reports (`PDF`), Terraform/OpenTofu guardrail definitions, and complete SHA-256 verified evidence bundles (`JSON` + raw vault archives).
 
 ---
 
 ## Compliance & Risk Questions
 
-### 15. **Q: Does SecureBase make us compliant?**
-**A:** No platform alone can guarantee compliance. SecureBase strengthens your control environment, evidence integrity, and reporting posture so your organization can approach audits, diligence reviews, and regulator conversations with greater defensibility and clarity.
+### 16. **Q: Does SecureBase guarantee compliance certification?**
+**A:** No software platform alone can issue an audit opinion or guarantee certification. SecureBase continuously enforces, monitors, and documents your technical control posture and evidence chain of custody so your team passes external CPA audits, HIPAA assessments, and enterprise security reviews faster and with greater defensibility.
 
-### 16. **Q: Which frameworks does SecureBase support?**
-**A:** SecureBase supports governance visibility across major regulated frameworks including SOC 2, HIPAA, PCI DSS, SOX, and FedRAMP-informed environments.
+### 17. **Q: Which regulatory frameworks does SecureBase support?**
+**A:** SecureBase maps technical cloud controls out of the box across **SOC 2 Type II** (all 5 Trust Services Criteria), **HIPAA Security Rule**, **CIS Benchmarks (AWS & GCP)**, **NIST 800-53 / FedRAMP-informed baselines**, and **PCI-DSS**—plus custom framework overlays (such as ISO 27001 and DORA) on Enterprise engagements.
 
-### 17. **Q: Can SecureBase support board reporting?**
-**A:** Yes. SecureBase is intentionally designed to support board leadership, audit committees, executive risk reviews, and regulator-facing conversations through concise, visual, high-context governance reporting.
+### 18. **Q: Can SecureBase support board and investor diligence reporting?**
+**A:** Yes. SecureBase is purpose-built for quarterly board packets, audit committee reviews, M&A technical diligence, and institutional fundraising—delivering plain-English risk narratives backed by verifiable technical telemetry.
 
-### 18. **Q: How does SecureBase help during audits?**
-**A:** SecureBase helps teams produce stronger audit narratives by preserving immutable evidence, time-bound governance snapshots, and historical posture reconstruction. This improves readiness, reduces scrambling, and supports executive attestation.
+### 19. **Q: How does SecureBase reduce audit preparation time?**
+**A:** Instead of scrambling to capture manual screenshots at audit time, SecureBase continuously captures timestamped configuration states, access reviews, and remediation proofs across your entire audit window—reducing evidence gathering from weeks to a single export click.
 
-### 19. **Q: What about HIPAA or healthcare-specific requirements?**
-**A:** SecureBase supports privacy and security governance for healthcare operators through HIPAA-oriented controls, evidentiary retention, BAA support in applicable tiers, and executive views into privacy and resilience exposure.
+### 20. **Q: What about HIPAA and healthcare-specific requirements?**
+**A:** Our **Healthcare Tier** ($15,000/mo; $7,500/mo pilot) includes a **Business Associate Agreement (BAA) at no additional cost**, PHI encryption and network isolation monitoring, **7-year immutable evidence retention**, and 2-hour multi-channel support.
 
-### 20. **Q: What about FedRAMP or government oversight?**
-**A:** SecureBase supports organizations operating in FedRAMP-informed and NIST-oriented environments by emphasizing high-assurance evidence handling, oversight cadence, and regulator-conscious governance reporting.
+### 21. **Q: What about FedRAMP, FIPS 140-3, and government oversight?**
+**A:** Our **Government Tier** ($25,000/mo) supports federal contractors and public-sector suppliers with NIST 800-53 control alignment, **10-year evidence retention**, dedicated single-tenant infrastructure options, and **FIPS 140-3 validated encryption** (aligned with NIST's September 21, 2026 sunset of FIPS 140-2 for new federal systems).
 
 ---
 
 ## Pricing & Commercial Questions
 
-### 21. **Q: How does pricing work?**
-**A:** SecureBase uses tiered platform pricing based on governance complexity, regulatory exposure, support requirements, and reporting depth. See [PRICING.md](./PRICING.md) for full details.
+### 22. **Q: How does pricing work?**
+**A:** SecureBase uses transparent tiered pricing based on your environment count, regulatory retention requirements, and executive reporting cadence:
+* **Standard Tier:** $2,000/mo ($1,700/mo annual | **$1,000/mo** 6-mo pilot) — Up to 10 AWS/GCP environments
+* **Fintech Tier:** $8,000/mo ($6,800/mo annual | **$4,000/mo** 6-mo pilot) — Up to 50 AWS/GCP environments
+* **Healthcare Tier:** $15,000/mo ($12,750/mo annual | **$7,500/mo** 6-mo pilot) — Up to 100 AWS/GCP environments + BAA
+* **Government Tier:** $25,000/mo ($21,250/mo annual) — Unlimited environments + NIST 800-53 / FIPS 140-3
 
-### 22. **Q: Do you offer pilot pricing?**
-**A:** Yes. Qualified organizations may be eligible for the executive access program, which includes limited-time pilot pricing and strategic onboarding support.
+See [pricing.md](./pricing.md) for the complete capability matrix.
 
-### 23. **Q: Are there setup fees?**
-**A:** No. SecureBase does not charge setup fees. Onboarding and platform activation are included within commercial engagement.
+### 23. **Q: How does the 6-month Executive Access Program transition at Month 7?**
+**A:** Your 50% pilot discount applies automatically for your first six monthly billing cycles. At Month 5 (Day 135), your Governance Lead reviews your posture gains with you, and before Month 7 begins you can choose to:
+1. **Lock in Annual Billing (Save 15%)** for the next 12 months, or
+2. **Continue Month-to-Month** at standard tier rates with 30-day cancellation flexibility.
 
-### 24. **Q: Can I change tiers later?**
-**A:** Yes. Organizations can move between tiers as governance requirements, regulatory obligations, or institutional complexity evolve.
+### 24. **Q: Are there setup or onboarding fees?**
+**A:** No. SecureBase charges **$0 in setup fees**. Guided read-only IAM onboarding and our **14-Day First Report Guarantee** are included in every tier.
 
-### 25. **Q: What payment methods do you accept?**
-**A:** We accept credit cards, ACH (US only), wire transfers, and Net 30 invoice terms for qualifying annual contracts.
+### 25. **Q: Can I upgrade or change tiers as we grow?**
+**A:** Yes. You can upgrade tiers anytime (for example, moving from Standard to Fintech ahead of a SOC 2 audit, or expanding beyond 50 cloud environments) with prorated billing and zero downtime.
 
-### 26. **Q: Do you offer annual discounts?**
-**A:** Yes. Annual agreements receive discounted pricing compared to month-to-month billing.
+### 26. **Q: What payment methods and billing terms do you accept?**
+**A:** We accept Credit Card, ACH (US), and Wire Transfer. **Net 30 invoice terms** are available on all annual contracts.
 
-### 27. **Q: What happens if I cancel?**
-**A:** We provide transition support, infrastructure export assistance, and handoff guidance to help your organization maintain continuity.
+### 27. **Q: What is your cancellation policy?**
+**A:** Both monthly and annual plans can be canceled anytime with **30-day written notice** and **zero cancellation fees** (annual commitments are non-refundable after the first 30 days). Full evidence vault and configuration export assistance is included during transition.
 
 ---
 
 ## Support & Engagement Questions
 
-### 28. **Q: What support do you offer?**
-**A:** All tiers include support, with higher tiers receiving faster response times, broader channels, and more direct access to leadership and specialized assistance.
-
-### 29. **Q: Do you provide executive or stakeholder walkthroughs?**
-**A:** Yes. We offer executive briefings and stakeholder walkthroughs designed for leadership teams, boards, auditors, and institutional oversight groups.
-
-### 30. **Q: Can SecureBase help with migration from an existing environment?**
-**A:** Yes. We support organizations migrating from fragmented DIY infrastructure and reporting workflows into a more unified governance operating model.
-
-### 31. **Q: Do you offer professional services?**
-**A:** Yes. Professional services are available for complex migrations, governance design, evidence preparation, control mapping, and executive reporting support.
-
-### 32. **Q: Can I speak with someone before committing?**
-**A:** Absolutely. The best next step is to request an executive briefing so we can understand your oversight requirements, reporting needs, and regulatory environment.
-
----
-
-## Still Have Questions?
-
-We're here to help.
-
-### 📧 General Questions
-**Email:** [support@securebase.tximhotep.com](mailto:support@securebase.tximhotep.com)
-
-### 💼 Sales & Commercial Questions
-**Email:** [sales@securebase.tximhotep.com](mailto:sales@securebase.tximhotep.com)  
-**Schedule Call:** [https://securebase.tximhotep.com/contact](https://securebase.tximhotep.com/contact)
-
-### 🏢 Enterprise & Custom Solutions
-**Email:** [enterprise@securebase.tximhotep.com](mailto:enterprise@securebase.tximhotep.com)  
-**Schedule Call:** [https://securebase.tximhotep.com/contact](https://securebase.tximhotep.com/contact)
-
-### 📚 Additional Resources
-- **[Platform Options](./PRICING.md)** - Tier details and commercial structure
-- **[Product Overview](./README.md)** - SecureBase narrative and architecture
-- **[Security Policy](./SECURITY.md)** - Security practices and disclosure
-
----
-
-## 🚀 Ready to Engage?
-
-**[Request an Executive Briefing →](https://securebase.tximhotep.com/contact)**
-
----
-
-*Last Updated: May 8, 2026*  
-*Have a question not listed here? Email us at [support@securebase.tximhotep.com](mailto:support@securebase.tximhotep.com).*
+### 28. **Q: What support SLAs and channels are included?**
+**A:** Support scales with your operational criticality:
+* **Standard:** Email support (24-hour response SLA) | 99.5% uptime SLA
+* **Fintech:** Priority Slack +
