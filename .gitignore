@@ -216,3 +216,13 @@ GEMINI.md
 **/.terraform/
 *.tfstate
 *.tfstate.*
+
+# Sensitive personal, tax, and treasury docs
+loan_packets/
+tximhotep/
+IRS Tax ID Number.pdf
+LLCArticlesORCertificateofOrganization.pdf
+**/sensitive_data.sql
+products/securebase-app-v1/
+securebase-mvno/
+test-results/
