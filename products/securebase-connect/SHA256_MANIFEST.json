@@ -1,0 +1,27 @@
+{
+  "packageName": "securebase-connect-admission-files",
+  "generatedAtUtc": "2026-12-08T19:17:48.940Z",
+  "fileCount": 4,
+  "files": [
+    {
+      "path": "internal/gatekeeper/gatekeeper.go",
+      "bytes": 8984,
+      "sha256": "b44b86321f459cd280936d434820e99f9f778f0a8a776a01c8dfb60f04362229"
+    },
+    {
+      "path": "policies/mvno_overlay.rego",
+      "bytes": 3216,
+      "sha256": "566433b107ec715d0b6bdcbd979694317d0d00dbcb3b1abe4c9e0925d63b199e"
+    },
+    {
+      "path": "src/server/mvnoStore.ts",
+      "bytes": 40853,
+      "sha256": "f18364285034bb3a10783bfd5562ec272abe4d013004e6f41d035987f385c41d"
+    },
+    {
+      "path": "src/server/sovereignConnectStore.ts",
+      "bytes": 13103,
+      "sha256": "9dd6eb510de21a0b49b9007015c3e33af1117aafdbe9444f9ad08ea7a89e917a"
+    }
+  ]
+}

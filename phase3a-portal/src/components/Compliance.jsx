@@ -11,19 +11,31 @@ const SAMPLE_COMPLIANCE_FALLBACK = {
     soc2: { score: 100, passing: 64, total: 64 },
     hipaa: { score: 96, passing: 38, total: 40 }
   },
-  controls: [
-    {
-      id: 'FFIEC-D-2-B',
-      name: 'S3 Bucket Public Access Block & Object Lock Verification',
-      framework: 'ffiec-cat',
-      status: 'PENDING_S3_SYNC',
-      severity: 'HIGH',
-      category: 'Storage Security & WORM Compliance',
-      summary: 'Terraform resource aws_s3_bucket.audit_vault lacks Object Lock retention.',
-      remediation: ['Set enable_object_lock = true in module.audit_vault']
-    }
-  ]
-};
+  {
+    id: 'ctrl-soc2-cc61',
+    controlId: 'SOC2-CC6.1',
+    controlName: 'Logical Access Controls & IAM Role Boundary Validation',
+    framework: 'soc2',
+    category: 'Access Management & Shift-Left Identity',
+    severity: 'high',
+    status: 'PENDING_S3_SYNC',
+    evidenceHash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+    lastAudited: '2026-11-08T23:33:51Z',
+    remediation: ['Enforce IAM boundary permissions on terraform/iam_roles.tf', 'Enforce MFA on production roles']
+  },
+  {
+    id: 'ctrl-hipaa-164312',
+    controlId: 'HIPAA-164.312',
+    controlName: 'Technical Safeguards - Transmission Security & End-to-End Encryption',
+    framework: 'hipaa',
+    category: 'Data in Transit & Cryptographic Boundaries',
+    severity: 'critical',
+    status: 'COMPLIANT_S3_LOCKED',
+    evidenceHash: 'b2c1d3e4f5a60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0',
+    lastAudited: '2026-11-08T23:51:25Z',
+    remediation: ['Enforce TLS 1.3 on API Gateway endpoints', 'Rotate cross-region KMS keys']
+  }
+];
 
 const PROVIDER_CONFIG = {
   aws: {
@@ -68,27 +80,27 @@ export const Compliance = () => {
       const tenantParam = urlParams.get('tenant') || 'demo';
       const endpoint = `https://api.securebase.tximhotep.com/api/v1/compliance/history?tenant=${encodeURIComponent(tenantParam)}&framework=all&days=90`;
 
-      try {
-        const response = await fetch(endpoint, {
-          headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-          },
+        // Merge buffered records with current view
+        setControls(prevControls => {
+          const merged = [...prevControls];
+          bufferedRecords.forEach(buf => {
+            const index = merged.findIndex(c => c.controlId === buf.controlId || c.id === buf.id);
+            if (index >= 0) {
+              merged[index] = { ...merged[index], ...buf };
+            } else {
+              merged.unshift(buf);
+            }
+          });
+          return merged;
         });
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}: Compliance endpoint returned non-200 status`);
-        }
-
-        const data = await response.json();
-        setComplianceData(data);
-      } catch (error) {
-        console.warn('[SecureBase] Network/CORS exception caught. Hydrating institutional fallback data:', error);
-        setComplianceData(SAMPLE_COMPLIANCE_FALLBACK);
-      } finally {
-        setLoading(false);
       }
+      setLastSyncTime(new Date().toLocaleTimeString());
+    } catch (err) {
+      console.warn('[SecureBase Compliance] Failed to fetch live Supabase buffer, serving fallback snapshot:', err);
+    } finally {
+      setIsLoading(false);
     }
+  };
 
     loadComplianceHistory();
   }, []);
@@ -146,7 +158,6 @@ export const Compliance = () => {
             <span className="text-2xl font-bold text-emerald-600">{displayScore}%</span>
           </div>
         </div>
-      </div>
 
       {/* Framework Posture Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -155,7 +166,22 @@ export const Compliance = () => {
             <h3 className="font-semibold text-gray-800 uppercase">{key}</h3>
             <p className="text-2xl font-bold mt-2">{val.score}%</p>
           </div>
-        ))}
+        </div>
+
+        {/* Compliance Drift & WORM Table */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <span>Active Control Posture & Shift-Left Ingestion</span>
+            </h2>
+            <span className="text-xs text-slate-500 font-mono">
+              Schema: JSONB Envelope (v1.0.2)
+            </span>
+          </div>
+          
+          <ComplianceDrift tenantId={tenantId} />
+        </div>
+
       </div>
 
       {/* Active Provider WORM Vault & OPA Drift Remediation Panel */}
@@ -228,6 +254,4 @@ export const Compliance = () => {
       </section>
     </div>
   );
-};
-
-export default Compliance;
+}

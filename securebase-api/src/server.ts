@@ -9,23 +9,43 @@ import telemetryRouter from './routes/telemetry.js';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 10000;
+const PORT = process.env.PORT || 8080;
 
-app.use(cors({
-  origin: process.env.CORS_ORIGIN || '*',
-  credentials: true
-}));
+app.disable('x-powered-by');
+
+const allowedOrigins = (
+  process.env.CORS_ORIGIN ||
+  'https://demo.securebase.tximhotep.com,https://portal.securebase.tximhotep.com,https://securebase.tximhotep.com'
+)
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow server-to-server requests (Pub/Sub, curl) and configured SecureBase origins
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    credentials: true,
+  })
+);
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
 // Target project URL
 const supabaseUrl = process.env.SUPABASE_URL || 'https://dvmuaivsbtrykqsnrtnv.supabase.co';
 
 // Resolve key prioritizing service role, then generic key, then fallback placeholder
-const supabaseKey = 
-  process.env.SUPABASE_SERVICE_ROLE_KEY || 
-  process.env.SUPABASE_KEY || 
-  process.env.SUPABASE_ANON_KEY || 
+const supabaseKey =
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.SUPABASE_KEY ||
+  process.env.SUPABASE_ANON_KEY ||
   'placeholder-key';
 
 // Startup environment warnings
