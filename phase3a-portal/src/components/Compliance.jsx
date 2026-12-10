@@ -228,6 +228,75 @@ export default function Compliance() {
         </div>
 
       </div>
+
+      {/* Active Provider WORM Vault & OPA Drift Remediation Panel */}
+      <div className="bg-slate-900 text-slate-100 rounded-xl border border-slate-800 p-6 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b border-slate-800 pb-4">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400">
+              Immutable WORM Evidence Vault ({activeProviderConfig.label})
+            </span>
+            <p className="text-lg font-mono font-semibold mt-1">{activeProviderConfig.wormVaultUri}</p>
+          </div>
+          <span className="text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+            {activeProviderConfig.lockMode}
+          </span>
+        </div>
+
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-slate-950/60 p-4 rounded-lg border border-slate-800">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">
+                {activeProviderConfig.finding.id}
+              </span>
+              <span className="font-semibold text-sm">{activeProviderConfig.finding.title}</span>
+            </div>
+            <p className="text-xs text-slate-400">{activeProviderConfig.finding.summary}</p>
+            <p className="text-xs font-mono text-slate-500">Resource: {activeProviderConfig.finding.resource}</p>
+          </div>
+
+          <button
+            type="button"
+            data-testid={`remediate-btn-${activeProviderConfig.finding.id}`}
+            onClick={handleSimulatedRemediation}
+            disabled={isCurrentFindingRemediated}
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+              isCurrentFindingRemediated
+                ? 'bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 cursor-default'
+                : 'bg-blue-600 hover:bg-blue-500 text-white shadow-sm'
+            }`}
+          >
+            {isCurrentFindingRemediated ? '✓ OPA Policy Enforced' : 'Simulate OPA Auto-Remediation'}
+          </button>
+        </div>
+      </div>
+
+      {/* Pre-Footer Enterprise Conversion Band */}
+      <section className="rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700 p-6 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="space-y-1.5 max-w-2xl">
+          <span className="text-xs font-mono uppercase tracking-wider text-blue-400">
+            Zero-Data-Custody Multi-Cloud Governance · {utmDomain}
+          </span>
+          <h2 className="text-xl font-bold">
+            Deploy SecureBase Directly Into Your Cloud Billing Perimeter
+          </h2>
+          <p className="text-sm text-slate-300">
+            Provision keyless OIDC/WIF compliance automation with 7-year WORM audit evidence directly through Google Cloud Marketplace.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="https://console.cloud.google.com/marketplace/product/tximhotep-public/securebase"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleMarketplaceClick}
+            className="px-5 py-2.5 rounded-lg bg-[#4285F4] hover:bg-blue-500 text-white text-sm font-semibold shadow-sm transition-colors"
+          >
+            Deploy via Google Cloud Marketplace →
+          </a>
+        </div>
+      </section>
     </div>
   );
 }
