@@ -1,25 +1,49 @@
-# SecureBase
+# 🛡️ SecureBase
 
-### Executive Risk Intelligence for Institutional Governance  
-**Deployment:** [securebase.tximhotep.com](https://securebase.tximhotep.com/?utm_source=github&utm_medium=readme&utm_campaign=demo)  
+### Executive Risk Intelligence & Multi-Cloud Governance Operations (AWS & GCP)
+**Deployment:** [securebase.tximhotep.com](https://securebase.tximhotep.com/?utm_source=github&utm_medium=readme&utm_campaign=overview) | **Interactive Demo:** [demo.securebase.tximhotep.com](https://demo.securebase.tximhotep.com/?utm_source=github&utm_medium=readme&utm_campaign=demo)  
 **Developer:** [Cedrick J. Byrd / TxImhotep LLC](https://tximhotep.com)
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-demo.securebase.tximhotep.com-blue?style=for-the-badge)](https://demo.securebase.tximhotep.com/?utm_source=github&utm_medium=readme&utm_campaign=demo)
-[![Book a Demo](https://img.shields.io/badge/Executive%20Briefing-Schedule%20Now-green?style=for-the-badge)](https://securebase.tximhotep.com/?utm_source=github&utm_medium=readme&utm_campaign=book_demo)
+[![Executive Access](https://img.shields.io/badge/Executive%20Access-50%25%20Off%20Pilot-orange?style=for-the-badge)](https://portal.securebase.tximhotep.com/pilot?utm_source=github&utm_medium=readme&utm_campaign=pilot)
+[![Schedule Briefing](https://img.shields.io/badge/Executive%20Briefing-Schedule%20Now-green?style=for-the-badge)](https://securebase.tximhotep.com/contact?intent=briefing&utm_source=github&utm_medium=readme&utm_campaign=book_demo)
 
 ---
 
 ## Overview
 
-**SecureBase** is an executive-grade governance intelligence platform that transforms fragmented security telemetry, compliance signals, and infrastructure evidence into clear, defensible risk insight for institutional leadership.
+**SecureBase** is an executive-grade governance intelligence platform that transforms fragmented security telemetry, compliance signals, and cloud infrastructure evidence into clear, audit-defensible risk insight for boards, executive leadership, risk committees, and external auditors.
 
-Originally conceived as an AWS landing zone orchestrator, SecureBase now serves as a unified governance layer for organizations that need board-ready visibility into operational exposure, regulatory posture, control maturity, and evidentiary integrity.
+Originally conceived as an AWS landing zone orchestrator, SecureBase now operates as a **multi-cloud governance layer across AWS and GCP**—deploying in under **14 days** via verifiable, keyless read-only access without touching customer application payloads.
 
-In an era where cloud infrastructure, AI workloads, and non-human identities introduce compounding operational risk, SecureBase provides a single command center for executive accountability, institutional resilience, and defensible audit narratives.
+In an era where multi-cloud infrastructure, AI workloads, and non-human identities introduce compounding operational risk, SecureBase provides a single command center for executive accountability, institutional resilience, and defensible audit narratives.
 
-📋 **[Full Project Roadmap →](ROADMAP.md)**
+📋 **[Full Project Roadmap →](ROADMAP.md)** | 💼 **[Platform Tiers & Pricing →](./pricing.md)** | 🛡️ **[Security & Trust Center →](./TRUST.md)** | ❓ **[FAQ →](./FAQ.md)**
 
-## Phase Status (May 2026)
+---
+
+## 🌐 The Two Portals & Mid-Funnel Evaluation Assets
+
+We maintain two distinct portal environments alongside self-serve evaluation tools for institutional buyers, CISOs, and governance stakeholders:
+
+### 1. Interactive Executive Demo (Public — No Signup Required)
+**URL:** [demo.securebase.tximhotep.com](https://demo.securebase.tximhotep.com/?utm_source=github&utm_medium=readme&utm_campaign=demo)
+* **Purpose:** A high-fidelity, read-only executive command center for exploring board-ready risk intelligence.
+* **Features:** Pre-populated governance scenarios for **Healthcare (HIPAA)**, **Fintech (SOC 2)**, and **Gov-Tech (FedRAMP / NIST 800-53)**.
+
+### 2. Production Governance Portal
+**URL:** [tximhotep.com/compliance](https://tximhotep.com/compliance?utm_source=github&utm_medium=readme&utm_campaign=portal)
+* **Purpose:** The live system of record for SecureBase customers.
+* **Live Data:** Fetches real-time, cryptographically signed evidence from private WORM vaults (`S3 Object Lock` / `GCS Bucket Lock`). Displays daily compliance scores across SOC 2, HIPAA, and FedRAMP frameworks with 90-day trend history.
+* **Security:** Enforces customer SSO authentication and AWS KMS (`RSASSA-PSS`) signature verification prior to rendering.
+
+### 3. Self-Serve Evaluation Tools
+* **[📥 Download 8-Page Sample Executive Governance Report (PDF)](https://securebase.tximhotep.com/sample-report?utm_source=github&utm_medium=readme&utm_campaign=sample_report)** — Inspect real SOC 2 / HIPAA control matrices, exception tracking, and SHA-256 evidence manifests.
+* **[📊 Take the 2-Minute Board & Auditor Readiness Assessment](https://securebase.tximhotep.com/readiness?utm_source=github&utm_medium=readme&utm_campaign=readiness)** — Benchmark your current AWS/GCP posture on our 100-point institutional scale.
+
+---
+
+## Phase Status (December 2026)
 
 | Phase | Description | Status |
 |-------|-------------|--------|
@@ -34,36 +58,75 @@ In an era where cloud infrastructure, AI workloads, and non-human identities int
 | Phase 6.2 | Compliance Score Engine (54 Config rules, SOC2/HIPAA/FedRAMP) | ✅ Complete |
 | Phase 6.3 | Scalability to 10,000+ concurrent users | 📅 Planned |
 | Phase 6.4 | Build debt cleanup | 📅 Planned |
-| Phase 6.5 | Developer experience hardening | 🔨 In Progress |
+| Phase 6.5 | Developer experience hardening & GCP WIF parity | 🔨 In Progress |
+
+---
 
 ## Strategic Capabilities
 
-* **Unified Governance Visibility:** Consolidates infrastructure, compliance, and security signals into a single executive view of organizational exposure.
-* **Board-Ready Risk Intelligence:** Organizes telemetry around institutional risk domains leadership can review, defend, and act upon.
-* **Defensible Audit Accountability:** Preserves immutable evidence, time-bound governance snapshots, and historical risk posture reconstruction.
-* **Regulatory Posture Monitoring:** Visualizes trajectory across SOC 2, HIPAA, PCI DSS, SOX, FedRAMP, and related control environments — with daily automated scoring.
-* **Compliance Score Engine:** 54 AWS Config rules evaluate continuously across all tenant OUs. Weighted scoring (Critical 3×, High 2×, Medium 1×, Low 0.5×) produces daily SOC2/HIPAA/FedRAMP scores with 90-day trend history visible in the customer portal.
-* **Operational Resilience:** Supports executive decisions with insight into exposure concentration, remediation priority, and control integrity.
+* **Unified Multi-Cloud Governance Visibility:** Consolidates AWS (`CloudTrail`, `Config`, `Security Hub`, `GuardDuty`, `IAM Identity Center`) and GCP (`Cloud Audit Logs`, `Cloud Asset Inventory`, `Security Command Center`, `Cloud IAM`) telemetry into a single executive view.
+* **Board-Ready Risk Intelligence:** Organizes telemetry around five institutional exposure domains leadership can review, defend, and act upon.
+* **Defensible Audit Accountability:** Preserves immutable evidence, time-bound governance snapshots, and historical risk posture reconstruction (1 to 10 years retention by tier).
+* **Regulatory Posture Monitoring:** Visualizes trajectory across SOC 2, HIPAA, PCI DSS, SOX, FedRAMP / NIST 800-53, and FIPS 140-3 aligned control environments with daily automated scoring.
+* **Compliance Score Engine:** 54 organization-level rules evaluate continuously across tenant OUs/folders. Weighted scoring (`Critical 3×`, `High 2×`, `Medium 1×`, `Low 0.5×`) produces daily framework scores with 90-day trend history visible in the customer portal.
+* **Operational Resilience:** Tracks remediation velocity (MTTR), exposure concentration, and time-bound security exceptions with documented compensating controls.
+
+---
 
 ## Strategic Exposure Domains
 
 SecureBase organizes intelligence around five executive governance lenses:
 
-* **Data Sovereignty & Privacy Risk**
-* **Access Governance & Privileged Identity Exposure**
-* **Regulatory Compliance Posture**
-* **Vendor & Third-Party Risk**
-* **Operational Resilience & Control Integrity**
+1. **Data Sovereignty & Privacy Risk**
+2. **Access Governance & Privileged Identity Exposure**
+3. **Regulatory Compliance Posture**
+4. **Vendor & Third-Party Risk**
+5. **Operational Resilience & Control Integrity**
+
+---
+
+## 🛠️ The Integrity Loop Architecture
+
+SecureBase is built on a zero-trust audit model designed for evidentiary integrity and institutional defensibility:
+
+* **Evaluate:** 54 organization-level rules continuously evaluate controls across all tenant AWS OUs and GCP folders (`SOC 2`, `HIPAA`, `FedRAMP`, `CIS`).
+* **Score:** The `compliance_score_recalculator` Lambda fires daily at `02:00 UTC`, applies weighted scoring per framework, and writes snapshots to DynamoDB (365-day hot retention).
+* **Collect:** The `ComplianceEvidenceCollector` (Python 3.11) probes 20+ control points across AWS, GCP, macOS, and Linux weekly via EventBridge using keyless read-only roles (`sts:ExternalId` on AWS; Workload Identity Federation on GCP).
+* **Vault:** Evidence is hashed (`SHA-256`) and stored in a private vault with immutable WORM retention (`AWS S3 Object Lock` / `GCS Bucket Lock`).
+* **Sign:** Every audit manifest is digitally signed via AWS KMS (`RSASSA-PSS`).
+* **Verify:** The Production Portal verifies the cryptographic signature before rendering risk and compliance posture to customers.
+* **Surface:** Customer portal displays SOC 2 / HIPAA / FedRAMP scorecards, 90-day trend charts, control violation tables, active exception logs, and `Improving / Stable / Declining` trajectory indicators.
+
+---
+
+## 💼 Platform Tiers & Executive Access Program
+
+**Executive Access Status:** Active — Limited cohort availability (December 2026)
+
+| Tier | Standard Monthly | Annual (Save 15%) | Executive Access Pilot (First 6 Mos.) | Cloud Environments | Audit Retention |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Standard** | $2,000/mo | $1,700/mo | **$1,000/mo** *(Save $6,000)* | Up to 10 AWS/GCP | 1 year |
+| **Fintech** | $8,000/mo | $6,800/mo | **$4,000/mo** *(Save $24,000)* | Up to 50 AWS/GCP | 3 years |
+| **Healthcare** *(Includes BAA)* | $15,000/mo | $12,750/mo | **$7,500/mo** *(Save $45,000)* | Up to 100 AWS/GCP | 7 years |
+| **Government** *(NIST 800-53 / FIPS 140-3)* | $25,000/mo | $21,250/mo | **Custom Scoping** | Unlimited | 10 years |
+
+* **14-Day First Report Guarantee:** Connect your read-only role on Day 1; receive your first board-ready Executive Governance Report by Day 14.
+* **Zero Setup Fees & 30-Day Flexibility:** Cancel anytime with 30-day notice, or lock in 15% annual savings at Month 6.
+* 👉 **[See Full Tier Comparison in `pricing.md` →](./pricing.md)** | **[🎯 Apply for Executive Access →](https://portal.securebase.tximhotep.com/pilot?utm_source=github&utm_medium=readme&utm_campaign=pricing_table)**
+
+---
 
 ## Tech Stack
 
 * **Frontend:** React 18+ (Vite), Tailwind CSS, Chart.js, Recharts
 * **Data Visualization:** `react-chartjs-2` + `chart.js` + `recharts`
-* **Cloud Infrastructure:** AWS (Terraform/IaC) — Organizations, Lambda, Aurora Serverless v2, DynamoDB, API Gateway, CloudWatch, X-Ray, AWS Config
-* **Compliance Engine:** 54 AWS Config org-level rules, Security Hub, GuardDuty, weighted scoring model
+* **Cloud Infrastructure & IaC:** AWS (`Organizations`, `Lambda`, `Aurora Serverless v2`, `DynamoDB`, `API Gateway`, `CloudWatch`, `X-Ray`, `AWS Config`, `KMS`) + GCP (`Cloud Asset Inventory`, `Security Command Center`, `Workload Identity Federation`) via Terraform
+* **Compliance Engine:** 54 org-level rules, Security Hub, GuardDuty, weighted scoring model
 * **Deployment:** Netlify (portal) + AWS (backend)
 
-## Getting Started
+---
+
+## Getting Started (Local Development)
 
 ### Prerequisites
 * Node.js (LTS)
@@ -73,72 +136,6 @@ SecureBase organizes intelligence around five executive governance lenses:
 Clone the repository and install dependencies. To ensure environment stability with our visualization suite, use the legacy peer dependency flag:
 
 ```bash
-git clone https://github.com/cedrickbyrd/securebase-app.git
+git clone [https://github.com/cedrickbyrd/securebase-app.git](https://github.com/cedrickbyrd/securebase-app.git)
 cd securebase-app
 npm install react-chartjs-2 chart.js --save --legacy-peer-deps
-```
-
-> **Dependency compatibility note:** Root ESLint is intentionally pinned to `^9.39.4` because `eslint-plugin-react-hooks@^7.0.1` currently supports ESLint up to `^9`. This pin avoids `npm` `ERESOLVE` conflicts while preserving hook linting behavior.
-
-[📞 Schedule an Executive Briefing](https://securebase.tximhotep.com/?utm_source=github&utm_medium=readme&utm_campaign=book_demo) | [💬 Sales Inquiries](mailto:sales@securebase.tximhotep.com)
-
-## 🌐 The Two Portals
-
-We maintain two distinct environments for institutional buyers, pilot partners, and governance stakeholders:
-
-### 1. Interactive Executive Demo
-**URL:** [demo.securebase.tximhotep.com](https://securebase.tximhotep.com/?utm_source=github&utm_medium=readme&utm_campaign=demo)
-
-- **Purpose:** A high-fidelity, read-only executive command center for exploring board-ready risk intelligence.
-- **Features:** Pre-populated governance scenarios for Healthcare (HIPAA), Fintech (SOC 2), and Gov-Tech (FedRAMP).
-- **Availability:** Public access; no signup required.
-
-### 2. Production Governance Portal
-**URL:** [tximhotep.com/compliance](https://tximhotep.com/compliance?utm_source=github&utm_medium=readme&utm_campaign=portal)
-
-- **Purpose:** The live system of record for SecureBase customers.
-- **Live Data:** Fetches real-time, signed evidence from private S3 vaults. Daily compliance scores across SOC2, HIPAA, and FedRAMP frameworks with 90-day trend history.
-- **Security:** Requires customer authentication and AWS KMS signature verification.
-
-## 🛠️ The Integrity Loop Architecture
-
-SecureBase is built on a zero-trust audit model designed for evidentiary integrity and institutional defensibility.
-
-- **Evaluate:** 54 AWS Config org-level rules continuously evaluate controls across all tenant OUs — SOC2, HIPAA, FedRAMP, CIS.
-- **Score:** The `compliance_score_recalculator` Lambda fires daily at 02:00 UTC, applies weighted scoring per framework, and writes snapshots to DynamoDB (365-day retention).
-- **Collect:** The ComplianceEvidenceCollector (Python 3.11) probes 20+ control points across AWS/macOS/Linux weekly via EventBridge.
-- **Vault:** Evidence is hashed (SHA-256) and stored in a private S3 bucket with AWS Object Lock enabled.
-- **Sign:** Every audit manifest is digitally signed via AWS KMS (RSASSA-PSS).
-- **Verify:** The Production Portal verifies the signature before rendering risk and compliance posture to customers.
-- **Surface:** Customer portal displays SOC2/HIPAA/FedRAMP score cards, 90-day trend chart, control violation table, and Improving/Stable/Declining trend indicator.
-
-## 💼 Executive Access Program
-
-**Status:** Active — Limited availability (as of May 2026)
-
-- **Executive Briefing:** Governance-focused walkthrough for leadership, board, and audit stakeholders.
-- **White-Glove Onboarding:** Guided deployment, evidence activation, and stakeholder alignment support.
-- **Pilot Pricing:** 50% discount for the first 6 months ($4,000/mo for Fintech tier).
-
-## 🚀 Technical Quick Start (For Developers)
-
-To run a manual audit of your environment and vault it to your S3 bucket:
-
-```bash
-# Navigate to the app root
-cd securebase-app
-
-# Run the SOC 2 audit engine
-python3 ../projects/securebase-terraform/compliance_evidence_collector.py --frameworks soc2 --output-dir ./vault
-```
-
-## 🏢 About TxImhotep LLC
-
-Based in Mexia, Texas. Founded by veterans. Built for organizations that need defensible governance operations, evidentiary integrity, and executive-level risk clarity.
-
-**Contact:**
-- Sales: sales@securebase.tximhotep.com
-- Support: support@securebase.tximhotep.com
-- Security: security@securebase.tximhotep.com
-
-© 2026 SecureBase. All rights reserved.
