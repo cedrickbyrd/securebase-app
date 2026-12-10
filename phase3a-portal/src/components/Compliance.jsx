@@ -1,15 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import { ProviderToggle } from './ProviderToggle';
-import { trackDemoEvent } from '../telemetry/demoBeacon';
+import { useSearchParams } from 'react-router-dom';
+import { 
+  ShieldCheck, 
+  AlertTriangle, 
+  Clock, 
+  Database, 
+  RefreshCw, 
+  ExternalLink, 
+  CheckCircle2 
+} from 'lucide-react';
+import ComplianceDrift from './ComplianceDrift';
+import { fetchBufferedWormEvidence } from '../services/supabaseBridge';
 
-const SAMPLE_COMPLIANCE_FALLBACK = {
-  tenant: 'demo',
-  overallScore: 98,
-  timestamp: new Date().toISOString(),
-  frameworks: {
-    ffiec: { score: 98, passing: 42, total: 43 },
-    soc2: { score: 100, passing: 64, total: 64 },
-    hipaa: { score: 96, passing: 38, total: 40 }
+// Hoisted initial fallback to prevent TDZ runtime crashes
+const SAMPLE_COMPLIANCE_FALLBACK = [
+  {
+    id: 'ctrl-ffiec-d2b',
+    controlId: 'FFIEC-D-2-B',
+    controlName: 'S3 Bucket Public Access Block & Object Lock Verification',
+    framework: 'ffiec',
+    category: 'Data Security & Storage Hardening',
+    severity: 'high',
+    status: 'COMPLIANT_S3_LOCKED',
+    evidenceHash: '4b635dd4fda6395e240b85fa61df6b80a8bbe36f3ab1fb0d4c0d50010edb10ff',
+    lastAudited: '2026-11-08T20:27:27Z',
+    remediation: ['Enable S3 Object Lock retention mode', 'Restrict public ACLs on audit logging buckets']
   },
   {
     id: 'ctrl-soc2-cc61',
@@ -37,48 +52,22 @@ const SAMPLE_COMPLIANCE_FALLBACK = {
   }
 ];
 
-const PROVIDER_CONFIG = {
-  aws: {
-    label: 'AWS Commercial & Gov',
-    projectRef: 'aws-prod-account-8841',
-    wormVaultUri: 's3://prod-audit-records-2026',
-    lockMode: 'S3 Object Lock (COMPLIANCE · 7-Year Retention)',
-    finding: {
-      id: 'FFIEC-D-2-B',
-      title: 'S3 Bucket Public Access Block & Object Lock Verification',
-      severity: 'HIGH',
-      resource: 'aws_s3_bucket.audit_vault',
-      summary: 'Enforce 7-year immutable WORM retention policy and KMS CMK encryption.'
-    }
-  },
-  gcp: {
-    label: 'Google Cloud (GCP)',
-    projectRef: 'securebase-gcp-dev (#594006980795)',
-    wormVaultUri: 'gs://prod-audit-records-2026',
-    lockMode: 'GCS Bucket Lock + CMEK Dual-Custody Attestation',
-    finding: {
-      id: 'SEC-GCP-001',
-      title: 'GCS Audit Bucket Retention Lock & VPC Service Controls Perimeter',
-      severity: 'HIGH',
-      resource: 'google_storage_bucket.audit_records_2026',
-      summary: 'Enforce locked retention policy and restrict cross-project telemetry egress via VPC-SC.'
-    }
-  }
-};
+export default function Compliance() {
+  const [searchParams] = useSearchParams();
+  const tenantId = searchParams.get('tenant') || 'tenant-sb-dogfood';
 
-export const Compliance = () => {
-  const [complianceData, setComplianceData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [provider, setProvider] = useState('aws');
-  const [remediatedIds, setRemediatedIds] = useState({});
+  const [controls, setControls] = useState(SAMPLE_COMPLIANCE_FALLBACK);
+  const [bufferedCount, setBufferedCount] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
+  const [lastSyncTime, setLastSyncTime] = useState(new Date().toLocaleTimeString());
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const utmDomain = urlParams.get('utm_source') || urlParams.get('tenant') || 'enterprise-prospect';
-
-  useEffect(() => {
-    async function loadComplianceHistory() {
-      const tenantParam = urlParams.get('tenant') || 'demo';
-      const endpoint = `https://api.securebase.tximhotep.com/api/v1/compliance/history?tenant=${encodeURIComponent(tenantParam)}&framework=all&days=90`;
+  // Load telemetry from Supabase WORM buffer
+  const loadBufferedTelemetry = async () => {
+    setIsLoading(true);
+    try {
+      const bufferedRecords = await fetchBufferedWormEvidence(tenantId);
+      if (bufferedRecords && bufferedRecords.length > 0) {
+        setBufferedCount(bufferedRecords.length);
 
         // Merge buffered records with current view
         setControls(prevControls => {
@@ -102,69 +91,125 @@ export const Compliance = () => {
     }
   };
 
-    loadComplianceHistory();
-  }, []);
-
-  const activeProviderConfig = PROVIDER_CONFIG[provider];
-  const isCurrentFindingRemediated = Boolean(remediatedIds[activeProviderConfig.finding.id]);
-  const displayScore = isCurrentFindingRemediated ? 100 : (complianceData?.overallScore || 98);
-
-  const handleSimulatedRemediation = () => {
-    const findingId = activeProviderConfig.finding.id;
-    setRemediatedIds((prev) => ({ ...prev, [findingId]: true }));
-    trackDemoEvent('SIMULATED_REMEDIATION_TRIGGERED', {
-      provider,
-      domain: utmDomain,
-      findingId,
-      vaultUri: activeProviderConfig.wormVaultUri
-    });
-  };
-
-  const handleMarketplaceClick = () => {
-    trackDemoEvent('MARKETPLACE_CTA_CLICKED', {
-      provider,
-      domain: utmDomain,
-      marketplace: 'gcp-marketplace',
-      productSlug: 'tximhotep-public/securebase'
-    });
-  };
-
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center min-h-[300px]">
-        <div className="animate-spin h-8 w-8 border-b-2 border-emerald-600 rounded-full" />
-      </div>
-    );
-  }
+  useEffect(() => {
+    loadBufferedTelemetry();
+    const interval = setInterval(loadBufferedTelemetry, 15000); // Poll every 15s during dogfooding
+    return () => clearInterval(interval);
+  }, [tenantId]);
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
-      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 border-b pb-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Compliance Posture Overview</h1>
-          <p className="text-sm text-gray-500">
-            Framework controls and shift-left audit vault status · <span className="font-mono">{activeProviderConfig.projectRef}</span>
-          </p>
-        </div>
+    <div className="min-h-screen bg-slate-950 text-slate-100 p-6 lg:p-10 font-sans">
+      <div className="max-w-7xl mx-auto space-y-8">
+        
+        {/* Top Header & Breadcrumbs */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between border-b border-slate-800 pb-6 gap-4">
+          <div>
+            <div className="flex items-center gap-2 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-1">
+              <span>Executive Command Center</span>
+              <span>/</span>
+              <span>Audit Vault</span>
+            </div>
+            <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-white flex items-center gap-3">
+              Institutional Governance & Continuous Compliance
+            </h1>
+            <p className="text-slate-400 text-sm mt-1">
+              Active Tenant: <code className="text-cyan-300 font-mono bg-slate-900 px-2 py-0.5 rounded border border-slate-800">{tenantId}</code>
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <ProviderToggle
-            currentProvider={provider}
-            onProviderChange={setProvider}
-            domain={utmDomain}
-          />
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-gray-600">Overall Score:</span>
-            <span className="text-2xl font-bold text-emerald-600">{displayScore}%</span>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={loadBufferedTelemetry}
+              disabled={isLoading}
+              className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-300 px-4 py-2 rounded-lg border border-slate-700 text-sm font-medium transition duration-150 disabled:opacity-50"
+            >
+              <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-cyan-400' : ''}`} />
+              <span>Sync Buffer</span>
+            </button>
+            <div className="text-right">
+              <span className="text-xs text-slate-500 block">Overall Score</span>
+              <span className="text-2xl font-black text-emerald-400">98%</span>
+            </div>
           </div>
         </div>
 
-      {/* Framework Posture Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {Object.entries(complianceData?.frameworks || {}).map(([key, val]) => (
-          <div key={key} className="bg-white p-4 rounded-lg border shadow-sm">
-            <h3 className="font-semibold text-gray-800 uppercase">{key}</h3>
-            <p className="text-2xl font-bold mt-2">{val.score}%</p>
+        {/* High-Contrast Framework Score Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* FFIEC CAT Card */}
+          <div className="bg-slate-900/90 rounded-xl p-6 border border-slate-800 shadow-xl relative overflow-hidden group hover:border-cyan-500/50 transition">
+            <div className="flex justify-between items-start">
+              <div>
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block">FFIEC IT Handbook</span>
+                <span className="text-3xl font-black text-white mt-2 block tracking-tight">98%</span>
+              </div>
+              <div className="p-2.5 bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+            </div>
+            <div className="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-3">
+              <span>Domain 2: Cyber Risk Services</span>
+              <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Defensible
+              </span>
+            </div>
+          </div>
+
+          {/* SOC 2 Type II Card */}
+          <div className="bg-slate-900/90 rounded-xl p-6 border border-slate-800 shadow-xl relative overflow-hidden group hover:border-cyan-500/50 transition">
+            <div className="flex justify-between items-start">
+              <div>
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block">SOC 2 Type II</span>
+                <span className="text-3xl font-black text-white mt-2 block tracking-tight">100%</span>
+              </div>
+              <div className="p-2.5 bg-cyan-500/10 text-cyan-400 rounded-lg border border-cyan-500/20">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+            </div>
+            <div className="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-3">
+              <span>Trust Services Criteria (CC6.1)</span>
+              <span className="text-cyan-400 font-semibold flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Shift-Left Verified
+              </span>
+            </div>
+          </div>
+
+          {/* HIPAA Safeguards Card */}
+          <div className="bg-slate-900/90 rounded-xl p-6 border border-slate-800 shadow-xl relative overflow-hidden group hover:border-cyan-500/50 transition">
+            <div className="flex justify-between items-start">
+              <div>
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block">HIPAA Security Rule</span>
+                <span className="text-3xl font-black text-white mt-2 block tracking-tight">96%</span>
+              </div>
+              <div className="p-2.5 bg-amber-500/10 text-amber-400 rounded-lg border border-amber-500/20">
+                <AlertTriangle className="w-6 h-6" />
+              </div>
+            </div>
+            <div className="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-3">
+              <span>§164.312 Technical Safeguards</span>
+              <span className="text-amber-400 font-semibold flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5" /> 1 Sync Pending
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Telemetry Status Strip */}
+        <div className="bg-slate-900/60 rounded-xl p-4 border border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              <Database className="w-4 h-4 text-cyan-400" />
+              <span className="text-slate-300 font-medium">PostgreSQL WORM Buffer:</span>
+              <span className="text-slate-400 font-mono">public.buffered_worm_evidence</span>
+            </div>
+            {bufferedCount > 0 && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+                {bufferedCount} Records Pending S3 Sync
+              </span>
+            )}
+          </div>
+          <div className="text-slate-400">
+            Last Telemetry Heartbeat: <span className="font-mono text-slate-300">{lastSyncTime}</span>
           </div>
         </div>
 

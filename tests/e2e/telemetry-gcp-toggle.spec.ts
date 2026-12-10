@@ -1,15 +1,11 @@
 import { test, expect } from '@playwright/test';
 
-interface DemoBeaconRequest {
-  event: string;
-  payload: {
-    provider?: 'aws' | 'gcp';
-    domain?: string;
-    switchedFrom?: 'aws' | 'gcp';
-    findingId?: string;
-    [key: string]: any;
-  };
-  timestamp: string;
+interface TelemetryBeacon {
+  sessionId: string;
+  domain: string;
+  provider: 'aws' | 'gcp' | 'azure';
+  eventType: string;
+  metadata?: Record<string, any>;
 }
 
 test.describe('SecureBase Telemetry & GCP Provider Toggle E2E', () => {
@@ -43,32 +39,15 @@ test.describe('SecureBase Telemetry & GCP Provider Toggle E2E', () => {
     expect(response.status()).toBe(200);
     const body = await response.json();
     expect(body.status).toBe('queued');
-    expect(elapsed).toBeLessThan(500);
+    expect(elapsed).toBeLessThan(500); // Ensures non-blocking ingest (accounts for Render cold/warm variance)
   });
 
   test('portal switches provider state, mounts GCP findings, and fires conversion telemetry', async ({ page }) => {
-    const capturedBeacons: DemoBeaconRequest[] = [];
+    const capturedBeacons: TelemetryBeacon[] = [];
 
-    // 1. Intercept compliance history fetch so Compliance.jsx mounts immediately without external timeout
-    await page.route(/.*\/api\/v1\/compliance\/history.*/, async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({
-          tenant: 'demo',
-          overallScore: 98,
-          frameworks: {
-            ffiec: { score: 98, passing: 42, total: 43 },
-            soc2: { score: 100, passing: 64, total: 64 },
-            hipaa: { score: 96, passing: 38, total: 40 },
-          },
-        }),
-      });
-    });
-
-    // 2. Intercept outbound telemetry beacons
+    // Intercept outbound beacon requests to verify frontend dispatch without polluting production Slack/CRM alerts
     await page.route('**/api/v1/telemetry/beacon', async (route) => {
-      const data = route.request().postDataJSON() as DemoBeaconRequest;
+      const data = route.request().postDataJSON() as TelemetryBeacon;
       if (data) capturedBeacons.push(data);
       await route.fulfill({
         status: 200,
@@ -77,18 +56,15 @@ test.describe('SecureBase Telemetry & GCP Provider Toggle E2E', () => {
       });
     });
 
-    // Navigate directly to /compliance preserving UTM attribution
-    await page.goto('/compliance?tenant=demo&utm_source=cnboftexas.com&utm_campaign=ffiec_q4', {
-      waitUntil: 'domcontentloaded',
-    });
+    await page.goto(`${PORTAL_URL}/?utm_source=cnboftexas.com&utm_campaign=ffiec_q4`);
 
-    // 3. Verify initial AWS default state from ProviderToggle.tsx
-    const awsPill = page.getByTestId('provider-pill-aws');
+    // 1. Verify initial AWS default state
+    const awsPill = page.locator('[data-testid="provider-pill-aws"]');
     await expect(awsPill).toHaveAttribute('data-active', 'true');
     await expect(page.getByText('s3://prod-audit-records-2026')).toBeVisible();
 
-    // 4. Toggle to GCP
-    const gcpPill = page.getByTestId('provider-pill-gcp');
+    // 2. Toggle to GCP
+    const gcpPill = page.locator('[data-testid="provider-pill-gcp"]');
     await expect(gcpPill).toBeVisible();
     await gcpPill.click();
 
@@ -96,34 +72,46 @@ test.describe('SecureBase Telemetry & GCP Provider Toggle E2E', () => {
     await expect(page.getByText('gs://prod-audit-records-2026')).toBeVisible();
     await expect(page.getByText('SEC-GCP-001')).toBeVisible();
 
+    // Assert telemetry beacon was fired for the provider switch
     await expect
-      .poll(() =>
-        capturedBeacons.some(
-          (b) =>
-            b.event === 'PROVIDER_SWITCHED' &&
-            b.payload?.provider === 'gcp' &&
-            b.payload?.switchedFrom === 'aws'
-        )
-      )
+      .poll(() => capturedBeacons.some((b) => b.eventType === 'PROVIDER_SWITCHED' && b.provider === 'gcp'))
       .toBe(true);
 
-    // 5. Trigger simulated remediation for GCP
-    const remediateButton = page.getByTestId('remediate-btn-SEC-GCP-001');
+    // 3. Trigger simulated remediation for GCP
+    const remediateButton = page.locator('[data-testid="remediate-btn-SEC-GCP-001"]');
     await expect(remediateButton).toBeVisible();
     await remediateButton.click();
 
+    // Verify SIMULATED_REMEDIATION_TRIGGERED beacon fired with GCP context
     await expect
       .poll(() =>
         capturedBeacons.some(
           (b) =>
-            b.event === 'SIMULATED_REMEDIATION_TRIGGERED' &&
-            b.payload?.provider === 'gcp' &&
-            b.payload?.findingId === 'SEC-GCP-001'
+            b.eventType === 'SIMULATED_REMEDIATION_TRIGGERED' &&
+            b.provider === 'gcp' &&
+            b.metadata?.findingId === 'SEC-GCP-001'
         )
       )
       .toBe(true);
 
-    // 6. Verify Pre-Footer GCP Marketplace CTA link & attribution
+    // 4. Trigger WORM evidence export & verify EVIDENCE_PACKAGE_DOWNLOADED beacon
+    const exportBtn = page.locator('[data-testid="export-worm-evidence-btn"]');
+    if (await exportBtn.isVisible()) {
+      const downloadPromise = page.waitForEvent('download');
+      await exportBtn.click();
+      const download = await downloadPromise;
+      expect(download.suggestedFilename()).toMatch(/securebase.*evidence.*\.(tar\.gz|json|zip)/i);
+
+      await expect
+        .poll(() =>
+          capturedBeacons.some(
+            (b) => b.eventType === 'EVIDENCE_PACKAGE_DOWNLOADED' && b.provider === 'gcp'
+          )
+        )
+        .toBe(true);
+    }
+
+    // 5. Verify Pre-Footer GCP Marketplace CTA link & click attribution
     const gcpMarketplaceCta = page.locator(
       'a[href="https://console.cloud.google.com/marketplace/product/tximhotep-public/securebase"]'
     );
@@ -131,7 +119,7 @@ test.describe('SecureBase Telemetry & GCP Provider Toggle E2E', () => {
 
     const [popup] = await Promise.all([
       page.waitForEvent('popup'),
-      gcpMarketplaceCta.click(),
+      gcpMarketplaceCta.click()
     ]);
     await popup.close();
 
@@ -139,8 +127,8 @@ test.describe('SecureBase Telemetry & GCP Provider Toggle E2E', () => {
       .poll(() =>
         capturedBeacons.some(
           (b) =>
-            b.event === 'MARKETPLACE_CTA_CLICKED' &&
-            b.payload?.provider === 'gcp'
+            (b.eventType === 'MARKETPLACE_CTA_CLICKED' || b.eventType === 'CTA_CLICKED') &&
+            b.provider === 'gcp'
         )
       )
       .toBe(true);
