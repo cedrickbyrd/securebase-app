@@ -1,1 +1,4 @@
-/*    /index.html   200
+/api/v1/telemetry/beacon  https://securebase-api-588514767271.us-central1.run.app/telemetry/beacon  200!
+/telemetry/*              https://securebase-api-588514767271.us-central1.run.app/telemetry/:splat  200!
+/api/*                    https://securebase-api-588514767271.us-central1.run.app/api/:splat        200!
+/*                        /index.html                                                                200

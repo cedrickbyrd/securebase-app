@@ -235,6 +235,12 @@
   status = 200
   force = true
 
+[[redirects]]
+  from = "/api/*"
+  to = "https://securebase-api-588514767271.us-central1.run.app/api/:splat"
+  status = 200
+  force = true
+
 # SPA FALLBACK (MUST REMAIN LAST)
 [[redirects]]
   from = "/*"
