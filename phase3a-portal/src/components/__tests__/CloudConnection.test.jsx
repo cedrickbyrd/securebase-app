@@ -60,7 +60,7 @@ describe('CloudConnection', () => {
     const decoded = decodeURIComponent(mailto);
 
     expect(decoded).toContain('SecureBase AWS Role Deployment — Action Required');
-    expect(decoded).toContain('CloudFormation template URL: https://securebase-public-assets.s3.amazonaws.com/cf-templates/securebase-readonly-role.json');
+    expect(decoded).toContain('CloudFormation template URL: https://demo.securebase.tximhotep.com/cf-templates/securebase-readonly-role.json');
     expect(decoded).toContain('Stack name: SecureBaseReadOnlyRole');
     expect(decoded).toContain('External ID: ext-12345');
     expect(decoded).toContain('SecureBase principal ARN: arn:aws:iam::999999999999:role/SecureBasePrincipal');

@@ -207,7 +207,7 @@ export default function CloudConnection() {
 
   // ── CloudFormation quick-launch URL ──────────────────────────────────────
 
-  const cfnTemplateUrl = 'https://securebase-public-assets.s3.amazonaws.com/cf-templates/securebase-readonly-role.json';
+  const cfnTemplateUrl = 'https://demo.securebase.tximhotep.com/cf-templates/securebase-readonly-role.json';
   const cfnLaunchUrl = externalId
     ? `https://console.aws.amazon.com/cloudformation/home#/stacks/create/review` +
       `?templateURL=${encodeURIComponent(cfnTemplateUrl)}` +

@@ -22,7 +22,7 @@ import { calculateLeadScore } from './leadScoringService';
  *
  * Set VITE_LEAD_CAPTURE_URL in .env / .env.demo / Netlify environment to the
  * full API Gateway invoke URL, e.g.:
- *   https://9xyetu7zq3.execute-api.us-east-1.amazonaws.com/prod/leads
+ *   https://demo.securebase.tximhotep.com/api/leads
  */
 const LEAD_CAPTURE_URL = import.meta.env.VITE_LEAD_CAPTURE_URL || '';
 

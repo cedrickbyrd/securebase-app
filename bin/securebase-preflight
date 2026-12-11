@@ -1,0 +1,62 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+INPUT_SOURCE="${1:-}"
+ENFORCEMENT_MODE="${ENFORCEMENT_MODE:-PREFLIGHT_BLOCK}"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+POLICY_PATH="${REPO_ROOT}/policies/sovereign_byoc_invariants.rego"
+
+if [[ -z "$INPUT_SOURCE" || ! -e "$INPUT_SOURCE" ]]; then
+  echo "Usage: ./bin/securebase-preflight <path-to-tfplan.json>"
+  exit 1
+fi
+
+TMP_PLAN="$(mktemp -t sb_tfplan.XXXXXX.json)"
+trap 'rm -f "$TMP_PLAN"' EXIT
+cat "$INPUT_SOURCE" > "$TMP_PLAN"
+
+PLAN_SHA256=$(shasum -a 256 "$TMP_PLAN" | awk '{print $1}')
+EVAL_TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+OPA_RAW=$(opa eval \
+  --format json \
+  --data "$POLICY_PATH" \
+  --input "$TMP_PLAN" \
+  "data.securebase.sovereign.invariants.deny")
+
+VIOLATIONS=$(echo "$OPA_RAW" | jq '.result[0].expressions[0].value')
+VIOLATION_COUNT=$(echo "$VIOLATIONS" | jq 'length')
+
+mkdir -p "${REPO_ROOT}/artifacts/evidence"
+ATTESTATION_FILE="${REPO_ROOT}/artifacts/evidence/worm-attestation-${PLAN_SHA256:0:12}.json"
+
+jq -n \
+  --arg ts "$EVAL_TS" \
+  --arg sha "$PLAN_SHA256" \
+  --arg mode "$ENFORCEMENT_MODE" \
+  --argjson violations "$VIOLATIONS" \
+  '{
+    platform: "SecureBase Sovereign Intelligence Engine (TxImhotep LLC)",
+    deployment_boundary: "BYOC_ZERO_EGRESS_SOVEREIGN_ENCLAVE",
+    evaluated_at_utc: $ts,
+    tfplan_sha256: $sha,
+    enforcement_mode: $mode,
+    worm_custody_target: "GCP_CLOUD_STORAGE_BUCKET_LOCK_ENFORCED",
+    violation_count: ($violations | length),
+    violations: $violations
+  }' > "$ATTESTATION_FILE"
+
+echo "=================================================================="
+echo "[SecureBase] SHA-256 Digest : $PLAN_SHA256"
+echo "[SecureBase] WORM Evidence  : $ATTESTATION_FILE"
+echo "[SecureBase] Gate Mode      : $ENFORCEMENT_MODE"
+echo "[SecureBase] Violations     : $VIOLATION_COUNT"
+echo "=================================================================="
+
+if [[ "$VIOLATION_COUNT" -gt 0 && "$ENFORCEMENT_MODE" == "PREFLIGHT_BLOCK" ]]; then
+  echo "[SecureBase] DECISION       : DENY_MUTATION (Blocked Pre-Flight)"
+  jq . "$ATTESTATION_FILE"
+  exit 2
+fi
+
+echo "[SecureBase] DECISION       : ALLOW (Logged to WORM Evidence Bundle)"

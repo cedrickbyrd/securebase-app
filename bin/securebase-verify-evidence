@@ -1,0 +1,37 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+ATTESTATION_FILE="${1:-}"
+SIG_FILE="${2:-}"
+PUBKEY_FILE="${3:-}"
+
+if [[ -z "$ATTESTATION_FILE" || ! -f "$ATTESTATION_FILE" ]]; then
+  echo "Usage: ./bin/securebase-verify-evidence <attestation.json> [signature.sig] [public_key.pem]"
+  exit 1
+fi
+
+ACTUAL_SHA=$(shasum -a 256 "$ATTESTATION_FILE" | awk '{print $1}')
+EVAL_TS=$(jq -r '.evaluated_at_utc' "$ATTESTATION_FILE")
+CUSTODY=$(jq -r '.worm_custody_target' "$ATTESTATION_FILE")
+VIOLATIONS=$(jq -r '.violation_count' "$ATTESTATION_FILE")
+
+echo "=================================================================="
+echo "[Auditor Verification] Evidence File : $(basename "$ATTESTATION_FILE")"
+echo "[Auditor Verification] Evaluated UTC : $EVAL_TS"
+echo "[Auditor Verification] Custody Mode  : $CUSTODY"
+echo "[Auditor Verification] Evidence Hash : $ACTUAL_SHA"
+echo "[Auditor Verification] Violations    : $VIOLATIONS"
+echo "=================================================================="
+
+if [[ -n "$SIG_FILE" && -n "$PUBKEY_FILE" && -f "$SIG_FILE" && -f "$PUBKEY_FILE" ]]; then
+  echo "[Auditor Verification] Verifying Cloud KMS HSM RSA-PSS-SHA256 Signature..."
+  openssl dgst -sha256 \
+    -sigopt rsa_padding_mode:pss \
+    -sigopt rsa_pss_saltlen:-1 \
+    -verify "$PUBKEY_FILE" \
+    -signature "$SIG_FILE" \
+    "$ATTESTATION_FILE"
+  echo "[Auditor Verification] CRYPTOGRAPHIC NON-REPUDIATION: VERIFIED"
+else
+  echo "[Auditor Verification] Integrity Payload Check: VALID JSON STRUCTURE"
+fi

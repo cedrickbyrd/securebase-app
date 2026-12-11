@@ -1,0 +1,72 @@
+apiVersion: blueprints.cloud.google.com/v1alpha1
+kind: BlueprintMetadata
+metadata:
+  name: securebase-gcp-sovereign-enclave
+  annotations:
+    config.kubernetes.io/local-config: "true"
+spec:
+  info:
+    title: SecureBase Sovereign WORM Enclave & Pre-Flight Engine (BYOC)
+    source:
+      repo: https://github.com/cedrickbyrd/securebase-app
+      sourceType: git
+      dir: /deploy/byoc-gcp-sovereign
+    version: 1.0.0
+    actuationTool:
+      flavor: Terraform
+      version: ">= 1.5.0"
+    description:
+      tagline: Deterministic Pre-Flight IaC Enforcement and Locked WORM Audit Vault for FFIEC, HIPAA, PCI-DSS v4.0, and SOC 2.
+      detailed: >-
+        Deploys a 100% customer-custodied sovereign compliance enclave inside the customer's GCP project.
+        Provisions Cloud KMS HSM Customer-Managed Encryption Keys (90-day rotation), Cloud KMS Asymmetric
+        RSA-PSS Signing Keys, Cloud Storage Bucket Lock (is_locked = true) WORM audit vaults, and keyless
+        Workload Identity Federation for securebase-mcp pre-flight enforcement.
+  content:
+    interfaces:
+      variables:
+        - name: gcp_project_id
+          description: Target Customer GCP Project ID hosting the Sovereign WORM Enclave
+          varType: string
+          required: true
+        - name: gcp_region
+          description: GCP Region for Cloud KMS HSM and Locked WORM Bucket
+          varType: string
+          defaultValue: us-central1
+        - name: customer_environment
+          description: Target sovereign environment identifier
+          varType: string
+          defaultValue: prod-sovereign
+        - name: worm_retention_seconds
+          description: Immutable WORM retention floor in seconds (default 6 years / 189216000s)
+          varType: number
+          defaultValue: 189216000
+        - name: github_org_repo
+          description: Customer GitHub Org/Repo permitted via Workload Identity Federation
+          varType: string
+          required: true
+      outputs:
+        - name: gcp_worm_vault_bucket
+          description: Customer-custodied GCP Cloud Storage Bucket Lock WORM Vault URL
+        - name: gcp_sovereign_cmek_id
+          description: Customer-custodied Cloud KMS HSM CMEK ID
+        - name: gcp_attestation_signer_key_id
+          description: Customer-custodied Cloud KMS Asymmetric Signing Key ID
+        - name: gcp_wif_provider_name
+          description: Zero-key GCP Workload Identity Provider resource name
+        - name: gcp_worm_writer_service_account
+          description: Append-only WORM Writer Service Account Email
+  requirements:
+    roles:
+      - level: Project
+        roles:
+          - roles/cloudkms.admin
+          - roles/storage.admin
+          - roles/iam.serviceAccountAdmin
+          - roles/iam.workloadIdentityPoolAdmin
+    services:
+      - cloudkms.googleapis.com
+      - storage.googleapis.com
+      - iam.googleapis.com
+      - iamcredentials.googleapis.com
+      - sts.googleapis.com

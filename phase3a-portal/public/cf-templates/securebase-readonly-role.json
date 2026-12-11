@@ -1,0 +1,9 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "SecureBase Sovereign Read-Only Verification Role",
+  "Parameters": {
+    "ExternalId": { "Type": "String" },
+    "SecureBasePrincipalArn": { "Type": "String" }
+  },
+  "Resources": {}
+}

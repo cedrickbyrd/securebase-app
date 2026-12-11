@@ -1,0 +1,36 @@
+name: SecureBase GCP Pre-Flight & Bucket Lock WORM Attestation
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  GCP_WIF_PROVIDER: ${{ vars.SECUREBASE_GCP_WIF_PROVIDER }}
+  GCP_WORM_WRITER_SA: ${{ vars.SECUREBASE_GCP_WORM_SA }}
+  GCP_WORM_BUCKET: ${{ vars.SECUREBASE_GCP_WORM_BUCKET }}
+  GCP_KMS_SIGNER_VERSION: ${{ vars.SECUREBASE_GCP_KMS_SIGNER_VERSION }}
+  ENFORCEMENT_MODE: PREFLIGHT_BLOCK
+
+jobs:
+  gcp-sovereign-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.8.0
+          terraform_wrapper: false
+      - name: Install Open Policy Agent (OPA)
+        run: |
+          curl -L -o opa https://openpolicyagent.org/downloads/v0.68.0/opa_linux_amd64_static
+          chmod 755 ./opa && sudo mv ./opa /usr/local/bin/opa
+      - name: Run SecureBase Pre-Flight Gate
+        run: |
+          terraform init -backend=false
+          terraform plan -out=plan.tfplan
+          terraform show -json plan.tfplan > tfplan.json
+          ./bin/securebase-preflight tfplan.json

@@ -1,0 +1,33 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+ATTESTATION_FILE="${1:-}"
+GCP_WORM_BUCKET="${GCP_WORM_BUCKET:-}"
+GCP_KMS_SIGNER_VERSION="${GCP_KMS_SIGNER_VERSION:-}"
+
+if [[ -z "$ATTESTATION_FILE" || ! -f "$ATTESTATION_FILE" ]]; then
+  echo "Usage: GCP_WORM_BUCKET=gs://... GCP_KMS_SIGNER_VERSION=projects/.../cryptoKeyVersions/1 ./bin/securebase-gcp-seal <attestation.json>"
+  exit 1
+fi
+
+DIGEST=$(shasum -a 256 "$ATTESTATION_FILE" | awk '{print $1}')
+SIG_FILE="${ATTESTATION_FILE%.json}.sig"
+PUBKEY_FILE="${ATTESTATION_FILE%.json}.pub.pem"
+DATE_PATH=$(date -u +"%Y/%m/%d")
+
+echo "[SecureBase GCP] Signing attestation ($DIGEST) via Cloud KMS HSM..."
+gcloud kms asymmetric-sign \
+  --version="$GCP_KMS_SIGNER_VERSION" \
+  --digest-algorithm=sha256 \
+  --input-file="$ATTESTATION_FILE" \
+  --signature-file="$SIG_FILE"
+
+gcloud kms keys versions get-public-key "$GCP_KMS_SIGNER_VERSION" \
+  --output-file="$PUBKEY_FILE"
+
+echo "[SecureBase GCP] Sealing into Locked WORM Bucket ($GCP_WORM_BUCKET)..."
+gcloud storage cp "$ATTESTATION_FILE" "${GCP_WORM_BUCKET}/evidence/${DATE_PATH}/$(basename "$ATTESTATION_FILE")"
+gcloud storage cp "$SIG_FILE" "${GCP_WORM_BUCKET}/evidence/${DATE_PATH}/$(basename "$SIG_FILE")"
+gcloud storage cp "$PUBKEY_FILE" "${GCP_WORM_BUCKET}/evidence/${DATE_PATH}/$(basename "$PUBKEY_FILE")"
+
+echo "[SecureBase GCP] SEALED: ${GCP_WORM_BUCKET}/evidence/${DATE_PATH}/$(basename "$ATTESTATION_FILE")"

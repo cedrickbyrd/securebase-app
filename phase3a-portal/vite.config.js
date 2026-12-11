@@ -11,12 +11,12 @@ export default defineConfig(({ mode }) => ({
     port: 3000,
     open: true,
   },
-  // Removed css.postcss section - now uses postcss.config.cjs
   build: {
     outDir: 'dist',
     emptyOutDir: true,
     copyPublicDir: true,
-    sourcemap: true,
+    sourcemap: false,
+    chunkSizeWarningLimit: 750,
     target: 'esnext',
     minify: 'esbuild',
     rollupOptions: {
@@ -25,13 +25,9 @@ export default defineConfig(({ mode }) => ({
         chunkFileNames: `assets/[name].${timestamp}.js`,
         assetFileNames: `assets/[name].${timestamp}.[ext]`,
         manualChunks: {
-          // Charting stack
           'vendor-charts': ['chart.js', 'react-chartjs-2', 'recharts'],
-          // Stripe browser SDK
           'vendor-stripe': ['@stripe/stripe-js'],
-          // Animation library
           'vendor-motion': ['framer-motion'],
-          // React runtime
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
         },
       },
