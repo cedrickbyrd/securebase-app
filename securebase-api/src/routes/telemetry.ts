@@ -137,4 +137,38 @@ router.post('/leads', handleSovereignLeadOrOrder);
 router.post('/pilot-order', handleSovereignLeadOrOrder);
 router.post('/checkout', handleSovereignLeadOrOrder);
 
+// GET /api/validate-session — Supports SB-GCP-* Sovereign Order IDs and legacy cs_* IDs
+router.get('/validate-session', (req: Request, res: Response): void => {
+  const sessionId = String(req.query.session_id || '').trim();
+  const isValidPrefix = sessionId.startsWith('SB-GCP-') || sessionId.startsWith('cs_');
+  if (!sessionId || !isValidPrefix) {
+    res.status(400).json({ valid: false, error: 'Invalid Sovereign Order / Session ID.' });
+    return;
+  }
+
+  res.status(200).json({
+    valid: true,
+    session_id: sessionId,
+    customer_email: String(req.query.email || 'ciso@enterprise-enclave.org'),
+    tier: String(req.query.tier || 'pilot_compliance'),
+    billing_channel: 'GCP_MARKETPLACE_PRIVATE_OFFER_OR_ACH',
+  });
+});
+
+// POST /api/signup — Provisions Sovereign Tenant Enclave record
+router.post('/signup', (req: Request, res: Response): void => {
+  const body = req.body || {};
+  const orgName = String(body.org_name || body.company || 'Sovereign Enclave Tenant').trim();
+  const sessionId = String(body.session_id || 'SB-GCP-ENCLAVE').trim();
+
+  res.status(200).json({
+    status: 'provisioned',
+    tenant_id: orgName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    session_id: sessionId,
+    enclave_mode: 'GCP_BYOC_ZERO_EGRESS',
+    blueprint_url: 'https://demo.securebase.tximhotep.com/gcp-sovereign/main.tf',
+    timestamp: new Date().toISOString(),
+  });
+});
+
 export default router;

@@ -42,7 +42,7 @@ export default function Setup() {
     if (hasValidated.current) return;
     hasValidated.current = true;
 
-    if (!sessionId || !sessionId.startsWith('cs_')) {
+    if (!sessionId || !(sessionId.startsWith('SB-GCP-') || sessionId.startsWith('cs_'))) {
       setSessionError('Invalid or missing session ID. If you completed a purchase, please check your email.');
       setValidating(false);
       return;
