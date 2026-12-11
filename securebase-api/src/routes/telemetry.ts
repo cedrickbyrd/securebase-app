@@ -58,11 +58,13 @@ router.post('/beacon', (req: Request, res: Response): void => {
   });
 });
 
-// POST /api/leads & /api/pilot-order — Sovereign GCP Pilot & Private Offer Capture
+// POST /api/leads, /api/pilot-order, and /api/checkout
 const handleSovereignLeadOrOrder = (req: Request, res: Response): void => {
   const body = req.body || {};
   const email = String(body.email || body.workEmail || '').trim();
-  const company = String(body.company || body.organization || email.split('@')[1] || 'enterprise-prospect').trim();
+  const company = String(
+    body.company || body.company_name || body.organization || email.split('@')[1] || 'enterprise-prospect'
+  ).trim();
   const tier = String(body.tier || body.plan || 'GCP_SOVEREIGN_PILOT_14D').trim();
   const billingChannel = String(body.billingChannel || 'GCP_MARKETPLACE_PRIVATE_OFFER_OR_ACH').trim();
   const planDigest = String(body.planSha256Digest || '').trim();
@@ -77,9 +79,16 @@ const handleSovereignLeadOrOrder = (req: Request, res: Response): void => {
 
   const orderId = `SB-GCP-${orderHash}`;
 
+  const rawSuccessUrl = typeof body.successUrl === 'string' ? body.successUrl : '';
+  const checkoutUrl = rawSuccessUrl
+    ? rawSuccessUrl.replace('{CHECKOUT_SESSION_ID}', orderId)
+    : `https://demo.securebase.tximhotep.com/thank-you?session_id=${orderId}&plan=${encodeURIComponent(tier)}`;
+
   res.status(200).json({
     status: 'confirmed',
     orderId,
+    session_id: orderId,
+    checkout_url: checkoutUrl,
     timestamp,
     billingChannel,
     tier,
@@ -126,5 +135,6 @@ const handleSovereignLeadOrOrder = (req: Request, res: Response): void => {
 
 router.post('/leads', handleSovereignLeadOrOrder);
 router.post('/pilot-order', handleSovereignLeadOrOrder);
+router.post('/checkout', handleSovereignLeadOrOrder);
 
 export default router;
