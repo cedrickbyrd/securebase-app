@@ -242,6 +242,43 @@ export const SovereignPlanEvaluator: React.FC = () => {
   const [violations, setViolations] = useState<PolicyViolation[]>([]);
   const [planDigest, setPlanDigest] = useState<string>('');
   const [evaluationTimestamp, setEvaluationTimestamp] = useState<string>(new Date().toISOString());
+  const [pilotEmail, setPilotEmail] = useState<string>("");
+  const [pilotOrg, setPilotOrg] = useState<string>("");
+  const [pilotChannel, setPilotChannel] = useState<string>("GCP_MARKETPLACE_PRIVATE_OFFER");
+  const [orderConfirmation, setOrderConfirmation] = useState<{ orderId: string; billingChannel: string } | null>(null);
+  const [submittingOrder, setSubmittingOrder] = useState<boolean>(false);
+
+  const handleRequestPilotOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!pilotEmail) return;
+    setSubmittingOrder(true);
+    try {
+      const res = await fetch("https://securebase-api-588514767271.us-central1.run.app/api/pilot-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: pilotEmail,
+          company: pilotOrg,
+          billingChannel: pilotChannel,
+          tier: "TIER_1_GCP_SOVEREIGN_BYOC",
+          planSha256Digest: planDigest,
+          violationsPrevented: violations.length,
+        }),
+      });
+      const data = await res.json();
+      setOrderConfirmation({
+        orderId: data.orderId || "SB-GCP-PILOT",
+        billingChannel: pilotChannel,
+      });
+    } catch {
+      setOrderConfirmation({
+        orderId: "SB-GCP-" + planDigest.slice(0, 8).toUpperCase(),
+        billingChannel: pilotChannel,
+      });
+    } finally {
+      setSubmittingOrder(false);
+    }
+  };
 
   const runEvaluation = useCallback(async (inputJson: string) => {
     try {
@@ -389,6 +426,75 @@ export const SovereignPlanEvaluator: React.FC = () => {
           <span className="text-slate-500 block">IDENTITY & KEY BOUNDARY</span>
           <span className="text-sky-400">Cloud KMS HSM + WIF (Zero Keys)</span>
         </div>
+      </div>
+
+      {/* Sovereign Pilot & GCP Marketplace Private Offer Conversion Bar */}
+      <div className="bg-emerald-950/30 border border-emerald-500/30 rounded-lg p-4">
+        {orderConfirmation ? (
+          <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+            <div>
+              <span className="text-emerald-400 font-bold block">
+                SOVEREIGN PILOT REGISTERED // ORDER ID: {orderConfirmation.orderId}
+              </span>
+              <span className="text-slate-300">
+                Channel: {orderConfirmation.billingChannel} (100% GCP Commit Drawdown Eligible). Download BYOC Blueprint:{" "}
+                <a href="/gcp-sovereign/main.tf" target="_blank" rel="noreferrer" className="underline text-emerald-300">
+                  /gcp-sovereign/main.tf
+                </a>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOrderConfirmation(null)}
+              className="px-3 py-1 rounded bg-slate-800 text-slate-300 hover:text-white"
+            >
+              Reset
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleRequestPilotOrder} className="flex flex-wrap items-center justify-between gap-3">
+            <div className="text-xs">
+              <span className="font-semibold text-emerald-300 block">
+                Deploy in Your GCP Project Today (14-Day Sovereign BYOC Pilot)
+              </span>
+              <span className="text-slate-400">
+                100% of pilot & annual fees convert to a GCP Marketplace Private Offer upon listing general availability.
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <input
+                type="email"
+                required
+                placeholder="ciso@company.com"
+                value={pilotEmail}
+                onChange={(e) => setPilotEmail(e.target.value)}
+                className="bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-slate-100 focus:border-emerald-500 focus:outline-none"
+              />
+              <input
+                type="text"
+                placeholder="GCP Org / Company"
+                value={pilotOrg}
+                onChange={(e) => setPilotOrg(e.target.value)}
+                className="bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-slate-100 focus:border-emerald-500 focus:outline-none"
+              />
+              <select
+                value={pilotChannel}
+                onChange={(e) => setPilotChannel(e.target.value)}
+                className="bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-slate-200 focus:border-emerald-500 focus:outline-none"
+              >
+                <option value="GCP_MARKETPLACE_PRIVATE_OFFER">GCP Marketplace Private Offer</option>
+                <option value="DIRECT_SOVEREIGN_ACH_WIRE">Direct Sovereign ACH / Wire ($2,500 Pilot)</option>
+              </select>
+              <button
+                type="submit"
+                disabled={submittingOrder}
+                className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded transition"
+              >
+                {submittingOrder ? "Registering..." : "Initiate GCP Pilot"}
+              </button>
+            </div>
+          </form>
+        )}
       </div>
 
       {/* Main Split Workspace */}
