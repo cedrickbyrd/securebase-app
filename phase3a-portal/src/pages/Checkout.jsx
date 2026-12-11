@@ -67,10 +67,7 @@ export default function Checkout() {
   const isDemo = isDemoMode();
 
   useEffect(() => {
-    if (isDemo) {
-      // Demo environment — stay within the portal and avoid live Stripe
-      navigate('/contact-sales', { replace: true });
-    }
+    // Sovereign GCP Checkout active in both Demo and Production modes
   }, [isDemo, navigate]);
 
   // Fail-loud: unknown plan must surface as a visible error instead of silently
