@@ -172,3 +172,18 @@ router.post('/signup', (req: Request, res: Response): void => {
 });
 
 export default router;
+
+// GET /telemetry/beacon — Supports health monitors and 1x1 outbound email/link tracking
+router.get('/beacon', (req: Request, res: Response): void => {
+  const eventType = String(req.query.event || 'beacon_ping').trim();
+  const domain = String(req.query.tenant || req.query.company || 'enterprise-prospect').trim();
+  const provider = String(req.query.provider || 'gcp').toLowerCase();
+
+  res.status(200).json({
+    status: 'ok',
+    event: eventType,
+    domain,
+    provider,
+    receivedAt: new Date().toISOString(),
+  });
+});

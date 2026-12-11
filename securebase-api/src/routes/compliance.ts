@@ -1,3 +1,4 @@
+import { sendSalesAlert } from "../services/alertService.js";
 import { Router, Request, Response } from 'express';
 import crypto from 'node:crypto';
 import { supabase } from '../server.js';
@@ -60,6 +61,17 @@ router.get('/export', async (req: Request, res: Response): Promise<void> => {
   const frameworkParam = (req.query.framework as string) || 'FFIEC';
   const cleanTenantId = tenantParam.trim();
   const evaluatedAt = new Date().toISOString();
+  const clientIp = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown");
+  const userAgent = String(req.headers["user-agent"] || "unknown");
+  console.log(`[PROSPECT_ENGAGED] route=/export tenant=${cleanTenantId} framework=${frameworkParam} ip=${clientIp}`);
+  setImmediate(() => {
+    sendSalesAlert(cleanTenantId, "ciso_compliance_export_viewed", "gcp", {
+      tenant_id: cleanTenantId,
+      framework: frameworkParam,
+      clientIp,
+      userAgent,
+    }).catch(() => {});
+  });
 
   const payloadString = `${cleanTenantId}:${frameworkParam}:${evaluatedAt}`;
   const sha256Digest = crypto.createHash('sha256').update(payloadString).digest('hex');
