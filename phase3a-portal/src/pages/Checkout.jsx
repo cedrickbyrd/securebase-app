@@ -219,7 +219,7 @@ export default function Checkout() {
               {billingType === 'payment' ? 'Complete your purchase' : 'Start your subscription'}
             </h1>
             <p className="text-slate-500 text-sm mb-6">
-              Enter your details. You will be redirected to Stripe to complete payment securely.
+              Enter your details to initiate your 14-Day GCP Sovereign Pilot or request a GCP Marketplace Private Offer.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -298,7 +298,7 @@ export default function Checkout() {
                 {loading ? (
                   <>
                     <Loader className="animate-spin w-5 h-5" />
-                    Redirecting to Stripe…
+                    Preparing GCP Marketplace / Sovereign Order…
                   </>
                 ) : (
                   <>
@@ -314,12 +314,12 @@ export default function Checkout() {
               <div className="flex flex-col gap-2">
                 {(billingType === 'payment'
                   ? [
-                      'Secured by Stripe — PCI DSS Level 1',
+                      'Sovereign Billing — GCP Marketplace Secured by Stripe — PCI DSS Level 1 Direct ACH',
                       'One-time payment — no recurring charges',
                       'SOC 2 Type II certified infrastructure',
                     ]
                   : [
-                      'Secured by Stripe — PCI DSS Level 1',
+                      'Sovereign Billing — GCP Marketplace Secured by Stripe — PCI DSS Level 1 Direct ACH',
                       '14-day free trial, cancel anytime',
                       'SOC 2 Type II certified infrastructure',
                     ]

@@ -83,7 +83,7 @@ export class MockApiService {
       data: {
         url: '#',
         session_id: 'demo_checkout_session',
-        message: 'Demo mode: Checkout not available. This would redirect to Stripe in production.'
+        message: 'Sovereign Pilot Request logged. TxImhotep LLC will issue your GCP Marketplace Private Offer or Direct ACH Order Form.'
       }
     });
   }

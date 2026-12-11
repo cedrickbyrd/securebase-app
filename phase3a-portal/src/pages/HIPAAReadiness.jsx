@@ -167,7 +167,7 @@ export default function HIPAAReadiness() {
             {checkoutLoading ? (
               <>
                 <Loader className="animate-spin w-5 h-5" />
-                Redirecting to Stripe…
+                Preparing GCP Marketplace / Sovereign Order…
               </>
             ) : (
               'Start Assessment — $1,995 →'
@@ -176,7 +176,7 @@ export default function HIPAAReadiness() {
 
           <div className="mt-4 flex flex-col gap-1.5">
             {[
-              'Secured by Stripe — PCI DSS Level 1',
+              'Sovereign Billing — GCP Marketplace Secured by Stripe — PCI DSS Level 1 Direct ACH',
               'Dashboard available immediately after payment',
               'Auto-enrolled in Healthcare tier ($7,500/mo pilot, 30-day free trial)',
               '$1,995 credited to your first Healthcare invoice',

@@ -26,7 +26,6 @@ export default defineConfig(({ mode }) => ({
         assetFileNames: `assets/[name].${timestamp}.[ext]`,
         manualChunks: {
           'vendor-charts': ['chart.js', 'react-chartjs-2', 'recharts'],
-          'vendor-stripe': ['@stripe/stripe-js'],
           'vendor-motion': ['framer-motion'],
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
         },

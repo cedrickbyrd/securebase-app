@@ -372,7 +372,7 @@ const SREDashboard = () => {
       { queue: 'report-engine-dlq', depth: 0, lastMessage: 'None', trend: 'stable' },
       { queue: 'webhook-delivery-dlq', depth: 12, lastMessage: '8m ago', trend: 'up' },
       { queue: 'compliance-scanner-dlq', depth: 0, lastMessage: 'None', trend: 'stable' },
-      { queue: 'stripe-webhook-dlq', depth: 1, lastMessage: '45m ago', trend: 'down' }
+      { queue: 'gcp-worm-attestation-dlq', depth: 1, lastMessage: '45m ago', trend: 'down' }
     ]);
   };
 

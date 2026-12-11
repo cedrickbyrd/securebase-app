@@ -210,7 +210,7 @@ export default function ComplianceJumpstart() {
             {checkoutLoading ? (
               <>
                 <Loader className="animate-spin w-5 h-5" />
-                Redirecting to Stripe…
+                Preparing GCP Marketplace / Sovereign Order…
               </>
             ) : soldOut ? (
               'Join Waitlist →'
@@ -221,7 +221,7 @@ export default function ComplianceJumpstart() {
 
           <div className="mt-4 flex flex-col gap-1.5">
             {[
-              'Secured by Stripe — PCI DSS Level 1',
+              'Sovereign Billing — GCP Marketplace Secured by Stripe — PCI DSS Level 1 Direct ACH',
               'Instant access after payment',
               'Auto-enrolled in Fintech tier ($4,000/mo pilot, 30-day free trial)',
               '$495 credited to your first Fintech invoice',

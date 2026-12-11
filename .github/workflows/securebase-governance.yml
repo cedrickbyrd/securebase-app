@@ -18,10 +18,27 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Run SecureBase Compliance Action
-        run: python3 compliance_evidence_collector.py --mode shift-left
+      - name: Run SecureBase Marketplace Action
+        uses: cedrickbyrd/securebase-app@v1.0.2
         with:
           working-directory: '.'
           fail-on-severity: 'HIGH'
-          comment-on-pr: 'true'
+          comment-on-pr: ${{ github.event_name == 'pull_request' && 'true' || 'false' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          output-format: 'json'
+          report-name: 'shift-left-audit-evidence'
+
+      - name: Ingest Telemetry to Render Express API
+        if: always()
+        run: |
+          if [ -f "shift-left-audit-evidence.json" ]; then
+            echo "Evidence payload detected. Transmitting telemetry to Render Express..."
+          curl -s -X POST "https://dvmuaivsbtrykqsnrtnv.supabase.co/rest/v1/buffered_worm_evidence" \
+            -H "Content-Type: application/json" \
+            -H "apikey: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            -H "Prefer: return=representation" \
+            -d @shift-left-audit-evidence.json 
+          else
+            echo "shift-left-audit-evidence.json not found; skipping ingestion."
+          fi

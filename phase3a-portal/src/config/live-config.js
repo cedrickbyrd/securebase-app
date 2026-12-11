@@ -1,12 +1,12 @@
-import { loadStripe } from '@stripe/stripe-js';
+// Archived Stripe SDK — Switched to GCP Marketplace import { loadStripe } from '@stripe/stripe-js'; Direct Sovereign Billing
 
-const LIVE_STRIPE_PUBLIC_KEY = import.meta.env.VITE_STRIPE_PUBLIC_KEY || 'pk_live_YOUR_KEY_HERE';
+const LIVE_STRIPE_PUBLIC_KEY = import.meta.env.VITE_STRIPE_PUBLIC_KEY || 'GCP_MARKETPLACE_SOVEREIGN_OFFER';
 
-if (LIVE_STRIPE_PUBLIC_KEY === 'pk_live_YOUR_KEY_HERE') {
-  console.error('⚠️ CRITICAL: VITE_STRIPE_PUBLIC_KEY not configured!');
+if (LIVE_STRIPE_PUBLIC_KEY === 'GCP_MARKETPLACE_SOVEREIGN_OFFER') {
+  // Sovereign Billing Mode Active
 }
 
-const stripePromise = loadStripe(LIVE_STRIPE_PUBLIC_KEY);
+const stripePromise = Promise.resolve(null);
 const API_BASE_URL = 'https://api.securebase.tximhotep.com';
 
 // Compliance Jumpstart one-time pilot product ($495, SKU: pilot_compliance)
